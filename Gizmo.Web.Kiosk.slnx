@@ -1,3 +1,9 @@
 <Solution>
+  <Folder Name="/Submodules/">
+    <Project Path="Submodules/Gizmo.Shared/Gizmo.Shared.csproj" />
+    <Project Path="Submodules/Gizmo.UI/Gizmo.UI/Gizmo.UI.csproj" />
+    <Project Path="Submodules/Gizmo.Web.Api.Client/Gizmo.Web.Api.Client/Gizmo.Web.Api.Client.csproj" />
+    <Project Path="Submodules/Gizmo.Web.Api.Models/Gizmo.Web.Api.Models.csproj" />
+  </Folder>
   <Project Path="Gizmo.Web.Kiosk/Gizmo.Web.Kiosk.csproj" />
 </Solution>

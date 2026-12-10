@@ -1,0 +1,176 @@
+@inherits KioskWizardBase
+
+<div class="kiosk-wizard">
+    <div class="kiosk-wizard__panel">
+        <div class="kiosk-wizard__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_TITLE)]</div>
+
+        @switch (ViewState.Step)
+        {
+            case KioskWizardStep.Key:
+                <form class="kiosk-wizard__step" @onsubmit="Service.SubmitKeyAsync" @onsubmit:preventDefault="true">
+                    <label class="kiosk-wizard__label" for="kiosk-wizard-key">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_KEY_LABEL)]</label>
+                    <input id="kiosk-wizard-key"
+                           class="kiosk-wizard__input"
+                           type="text"
+                           autocomplete="off"
+                           autocapitalize="characters"
+                           spellcheck="false"
+                           placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"
+                           value="@ViewState.Key"
+                           disabled="@ViewState.IsBusy"
+                           @oninput="OnKeyInput" />
+                    <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_KEY_HINT)]</div>
+                    @RenderError()
+                    <div class="kiosk-wizard__actions">
+                        <button type="submit"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                disabled="@(ViewState.IsBusy || string.IsNullOrWhiteSpace(ViewState.Key))">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
+                        </button>
+                    </div>
+                </form>
+                break;
+
+            case KioskWizardStep.Branch:
+                <div class="kiosk-wizard__step">
+                    <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_BRANCH_LABEL)]</div>
+                    @if (ViewState.Branches.Count == 0)
+                    {
+                        <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NO_BRANCHES)]</div>
+                    }
+                    <div class="kiosk-wizard__options">
+                        @foreach (var branch in ViewState.Branches)
+                        {
+                            var branchId = branch.Id;
+                            <label class="kiosk-wizard__option">
+                                <input type="radio"
+                                       name="kiosk-wizard-branch"
+                                       checked="@(ViewState.BranchId == branchId)"
+                                       @onchange="() => Service.SelectBranch(branchId)" />
+                                <span>@branch.Name</span>
+                            </label>
+                        }
+                    </div>
+                    @RenderError()
+                    <div class="kiosk-wizard__actions">
+                        @RenderBackButton()
+                        <button type="button"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                disabled="@(ViewState.BranchId is null)"
+                                @onclick="Service.SubmitBranch">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
+                        </button>
+                    </div>
+                </div>
+                break;
+
+            case KioskWizardStep.Modes:
+                <div class="kiosk-wizard__step">
+                    <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_MODES_LABEL)]</div>
+                    <div class="kiosk-wizard__options">
+                        @foreach (var mode in Enum.GetValues<KioskMode>())
+                        {
+                            var currentMode = mode;
+                            var isSelected = ViewState.Modes.Contains(currentMode);
+                            <label class="kiosk-wizard__option">
+                                <input type="checkbox"
+                                       checked="@isSelected"
+                                       disabled="@(!isSelected && ViewState.Modes.Count >= KioskUrlSettings.MaxModes)"
+                                       @onchange="() => Service.ToggleMode(currentMode)" />
+                                <span>@GetModeLabel(currentMode)</span>
+                            </label>
+                        }
+                    </div>
+                    <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_MODES_HINT)]</div>
+                    @RenderError()
+                    <div class="kiosk-wizard__actions">
+                        @RenderBackButton()
+                        <button type="button"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                disabled="@(ViewState.IsBusy || ViewState.Modes.Count == 0)"
+                                @onclick="Service.SubmitModesAsync">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
+                        </button>
+                    </div>
+                </div>
+                break;
+
+            case KioskWizardStep.Layout:
+                <div class="kiosk-wizard__step">
+                    <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_LAYOUT_LABEL)]</div>
+                    @if (ViewState.Layouts.Count == 0)
+                    {
+                        <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NO_LAYOUTS)]</div>
+                    }
+                    <div class="kiosk-wizard__options">
+                        @foreach (var layoutGroup in ViewState.Layouts)
+                        {
+                            var layoutId = layoutGroup.Id;
+                            <label class="kiosk-wizard__option">
+                                <input type="radio"
+                                       name="kiosk-wizard-layout"
+                                       checked="@(ViewState.LayoutId == layoutId)"
+                                       @onchange="() => Service.SelectLayout(layoutId)" />
+                                <span>@layoutGroup.Name</span>
+                            </label>
+                        }
+                    </div>
+                    @RenderError()
+                    <div class="kiosk-wizard__actions">
+                        @RenderBackButton()
+                        <button type="button"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                disabled="@(ViewState.LayoutId is null)"
+                                @onclick="Service.SubmitLayout">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
+                        </button>
+                    </div>
+                </div>
+                break;
+
+            case KioskWizardStep.Done:
+                <div class="kiosk-wizard__step">
+                    <label class="kiosk-wizard__label" for="kiosk-wizard-url">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_URL_LABEL)]</label>
+                    <textarea id="kiosk-wizard-url" class="kiosk-wizard__url" rows="3" readonly value="@ViewState.Url"></textarea>
+                    <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_URL_HINT)]</div>
+                    @if (ViewState.IsCopied == true)
+                    {
+                        <div class="kiosk-wizard__success">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_COPIED)]</div>
+                    }
+                    else if (ViewState.IsCopied == false)
+                    {
+                        <div class="kiosk-wizard__error">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_COPY_FAILED)]</div>
+                    }
+                    <div class="kiosk-wizard__actions">
+                        @RenderBackButton()
+                        <button type="button"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                @onclick="Service.CopyUrlAsync">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_COPY)]
+                        </button>
+                    </div>
+                </div>
+                break;
+        }
+    </div>
+</div>
+
+@code {
+    private RenderFragment RenderError() => __builder =>
+    {
+        @if (ViewState.ErrorMessage is not null)
+        {
+            <div class="kiosk-wizard__error">@ViewState.ErrorMessage</div>
+        }
+    };
+
+    private RenderFragment RenderBackButton() => __builder =>
+    {
+        <button type="button"
+                class="kiosk-wizard__button"
+                disabled="@ViewState.IsBusy"
+                @onclick="Service.Back">
+            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_BACK)]
+        </button>
+    };
+}

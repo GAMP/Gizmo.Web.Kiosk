@@ -24,4 +24,29 @@
   <data name="SESSION_STATE_PENDING" xml:space="preserve"><value>Pendente</value></data>
   <data name="SESSION_STATE_GRACE" xml:space="preserve"><value>Carência</value></data>
   <data name="USER_GUEST" xml:space="preserve"><value>Convidado</value></data>
+
+  <data name="WIZARD_TITLE" xml:space="preserve"><value>Configuração do quiosque</value></data>
+  <data name="WIZARD_KEY_LABEL" xml:space="preserve"><value>Chave do quiosque</value></data>
+  <data name="WIZARD_KEY_HINT" xml:space="preserve"><value>Digite a chave do quiosque do Gizmo Manager, Configuração &gt; Quiosque.</value></data>
+  <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>A chave do quiosque não foi aceita.</value></data>
+  <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Filial</value></data>
+  <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Nenhuma filial encontrada.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Telas</value></data>
+  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Escolha uma ou duas. Duas telas são exibidas lado a lado na ordem escolhida.</value></data>
+  <data name="MODE_HOSTS" xml:space="preserve"><value>Mapa de máquinas</value></data>
+  <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>
+  <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Esta filial não tem layouts.</value></data>
+  <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Link do quiosque</value></data>
+  <data name="WIZARD_URL_HINT" xml:space="preserve"><value>Defina este link como página inicial do quiosque. Ele contém a chave do quiosque, então compartilhe-o apenas com quem configura os quiosques.</value></data>
+  <data name="WIZARD_COPY" xml:space="preserve"><value>Copiar link</value></data>
+  <data name="WIZARD_COPIED" xml:space="preserve"><value>Link copiado.</value></data>
+  <data name="WIZARD_COPY_FAILED" xml:space="preserve"><value>Falha ao copiar. Selecione o link e copie-o manualmente.</value></data>
+  <data name="WIZARD_NEXT" xml:space="preserve"><value>Próximo</value></data>
+  <data name="WIZARD_BACK" xml:space="preserve"><value>Voltar</value></data>
+  <data name="TOO_MANY_ATTEMPTS" xml:space="preserve"><value>Muitas tentativas, aguarde.</value></data>
+  <data name="SERVER_UNREACHABLE" xml:space="preserve"><value>Não foi possível acessar o servidor. Tente novamente.</value></data>
+  <data name="NOT_CONFIGURED_TITLE" xml:space="preserve"><value>Não configurado</value></data>
+  <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Este link do quiosque está incompleto ou não é mais válido. Pergunte à equipe.</value></data>
+  <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Fora de serviço</value></data>
+  <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Este quiosque precisa de um novo link. Pergunte à equipe.</value></data>
 </root>

@@ -1,62 +1,31 @@
-using System.Reactive.Linq;
-using System.Reactive.Subjects;
 using Gizmo.UI;
 using Gizmo.UI.View.Services;
-using Gizmo.Web.Api.Clients;
+using Gizmo.Web.Api.Kiosk.Clients;
 using Gizmo.Web.Api.Models;
 using Gizmo.Web.Kiosk.Configuration;
+using Gizmo.Web.Kiosk.Services;
 using Gizmo.Web.Kiosk.ViewStates;
-using Microsoft.AspNetCore.Components;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 
 namespace Gizmo.Web.Kiosk.ViewServices
 {
+    /// <summary>
+    /// Host map module, started and stopped by the kiosk shell.
+    /// </summary>
     [Register]
-    [Route("/")]
-    [Route("/hoststatus")]
-    public sealed class HostStatusViewService : ViewStateServiceBase<HostStatusViewState>
+    public sealed class HostStatusViewService : ViewStateServiceBase<HostStatusViewState>, IKioskModuleService
     {
         public HostStatusViewService(
             HostStatusViewState viewState,
             ILogger<HostStatusViewService> logger,
             IServiceProvider serviceProvider,
-            HostsWebApiClient hostsClient,
-            IOptions<KioskOptions> options,
-            IStringLocalizer<Gizmo.Web.Kiosk.Resources.Resources> localizer) : base(viewState, logger, serviceProvider)
+            HostsWebApiClient hostsClient) : base(viewState, logger, serviceProvider)
         {
             _hostsClient = hostsClient;
-            _options = options.Value;
-            _localizer = localizer;
         }
 
         private readonly HostsWebApiClient _hostsClient;
-        private readonly KioskOptions _options;
-        private readonly IStringLocalizer<Gizmo.Web.Kiosk.Resources.Resources> _localizer;
         private CancellationTokenSource? _streamCts;
-        private readonly Subject<int> _hostChangedSubject = new();
-        private IDisposable? _debounceSubscription;
-
-        protected override async Task OnNavigatedIn(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
-        {
-            _debounceSubscription = _hostChangedSubject
-                .GroupBy(id => id)
-                .SelectMany(g => g.Throttle(TimeSpan.FromMilliseconds(300)))
-                .Subscribe(hostId => _ = RefreshHostAsync(hostId, CancellationToken.None));
-
-            _streamCts = new CancellationTokenSource();
-            _ = LoadWithRetryAsync(_streamCts.Token);
-        }
-
-        protected override Task OnNavigatedOut(NavigationParameters navigationParameters, CancellationToken cancellationToken = default)
-        {
-            _streamCts?.Cancel();
-            _streamCts = null;
-            _debounceSubscription?.Dispose();
-            _debounceSubscription = null;
-            return Task.CompletedTask;
-        }
 
         private static readonly TimeSpan[] RetryDelays =
         [
@@ -66,123 +35,127 @@ namespace Gizmo.Web.Kiosk.ViewServices
             TimeSpan.FromSeconds(30),
         ];
 
-        private async Task LoadWithRetryAsync(CancellationToken cancellationToken)
+        /// <inheritdoc/>
+        public KioskMode Mode => KioskMode.Hosts;
+
+        /// <inheritdoc/>
+        public void Start(KioskModuleContext context)
         {
-            var attempt = 0;
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                var success = await LoadAsync(cancellationToken);
-                if (success)
-                {
-                    _ = StreamEventsAsync(cancellationToken);
-                    return;
-                }
+            Stop();
 
-                var delay = RetryDelays[Math.Min(attempt, RetryDelays.Length - 1)];
-                attempt++;
-                Logger.LogInformation("Load failed, retrying in {delay}s (attempt {attempt}).", delay.TotalSeconds, attempt);
-
-                try { await Task.Delay(delay, cancellationToken); }
-                catch (OperationCanceledException) { return; }
-            }
-        }
-
-        private async Task<bool> LoadAsync(CancellationToken cancellationToken)
-        {
-            ViewState.IsInitializing = true;
-            ViewState.ErrorMessage = null;
+            ViewState.Hosts = [];
+            ViewState.MaxRow = 0;
+            ViewState.MaxCol = 0;
+            ViewState.SelectedHostId = null;
+            ViewState.IsInitialized = null;
             RaiseViewStateChanged();
 
-            try
+            var filter = new KioskHostStatusFilter()
             {
-                var filter = new HostStatusFilter { LayoutId = _options.LayoutId };
-                var hosts = (await _hostsClient.GetStatusAsync(filter, cancellationToken)).ToList();
+                BranchId = context.Settings.BranchId,
+                LayoutId = context.Settings.LayoutId ?? 0,
+            };
 
-                if (hosts.Count == 0)
-                {
-                    ViewState.ErrorMessage = _localizer[nameof(Gizmo.Web.Kiosk.Resources.Resources.ERROR_NO_HOSTS)];
-                    return false;
-                }
-
-                ViewState.Hosts = hosts;
-                ViewState.MaxRow = hosts.Max(h => h.Row);
-                ViewState.MaxCol = hosts.Max(h => h.Column);
-                ViewState.ResolvedLayoutId = hosts.First().LayoutGroupId;
-                return true;
-            }
-            catch (OperationCanceledException)
-            {
-                return false;
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Failed to load host statuses.");
-                ViewState.ErrorMessage = _localizer[nameof(Gizmo.Web.Kiosk.Resources.Resources.ERROR_CONNECTION)];
-                return false;
-            }
-            finally
-            {
-                ViewState.IsInitializing = false;
-                ViewState.IsInitialized = true;
-                RaiseViewStateChanged();
-            }
+            _streamCts = new CancellationTokenSource();
+            _ = RunAsync(filter, context.ReportResult, _streamCts.Token);
         }
 
-        private async Task StreamEventsAsync(CancellationToken cancellationToken)
+        /// <inheritdoc/>
+        public void Stop()
         {
+            _streamCts?.Cancel();
+            _streamCts = null;
+        }
+
+        /// <inheritdoc/>
+        public void ResetToDefault()
+        {
+            //closes the host details card
+            if (ViewState.SelectedHostId is null)
+                return;
+
+            ViewState.SelectedHostId = null;
+            RaiseViewStateChanged();
+        }
+
+        private async Task RunAsync(KioskHostStatusFilter filter, Action<Exception?> reportResult, CancellationToken cancellationToken)
+        {
+            var attempt = 0;
+
             while (!cancellationToken.IsCancellationRequested)
             {
                 try
                 {
-                    await foreach (var notification in _hostsClient.StreamStatusAsync(cancellationToken))
-                    {
-                        if (notification.HostId > 0)
-                            _hostChangedSubject.OnNext(notification.HostId);
-                    }
+                    //full status first, also after a reconnect so changes missed while disconnected are not lost
+                    var hosts = (await _hostsClient.GetStatusAsync(filter, cancellationToken)).ToList();
+                    SetHosts(hosts);
+                    reportResult(null);
+                    attempt = 0;
+
+                    //each stream item is the full status of a changed host
+                    await foreach (var host in _hostsClient.StreamStatusAsync(filter, cancellationToken))
+                        UpdateHost(host);
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
-                    break;
+                    return;
                 }
                 catch (Exception ex)
                 {
-                    Logger.LogWarning(ex, "SSE stream disconnected, reconnecting in 3s.");
-                    await Task.Delay(3000, cancellationToken);
+                    Logger.LogWarning(ex, "Host status load or stream failed.");
+
+                    //the shell stops the module when the key is rejected or the layout does not exist
+                    reportResult(ex);
+                }
+
+                var delay = RetryDelays[Math.Min(attempt, RetryDelays.Length - 1)];
+                attempt++;
+
+                try
+                {
+                    await Task.Delay(delay, cancellationToken);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
                 }
             }
         }
 
-        private async Task RefreshHostAsync(int hostId, CancellationToken cancellationToken)
+        private void SetHosts(IReadOnlyList<KioskHostStatusModel> hosts)
         {
-            try
-            {
-                var updated = await _hostsClient.GetStatusByIdAsync(hostId, ViewState.ResolvedLayoutId, cancellationToken);
+            ViewState.Hosts = hosts;
+            UpdateBounds();
+            ViewState.IsInitializing = false;
+            ViewState.IsInitialized = true;
+            RaiseViewStateChanged();
+        }
 
-                var hosts = ViewState.Hosts.ToList();
-                var idx = hosts.FindIndex(h => h.HostId == hostId);
+        private void UpdateHost(KioskHostStatusModel host)
+        {
+            var hosts = ViewState.Hosts.ToList();
+            var index = hosts.FindIndex(h => h.HostId == host.HostId);
 
-                if (idx >= 0)
-                    hosts[idx] = updated;
-                else
-                    hosts.Add(updated);
+            if (index >= 0)
+                hosts[index] = host;
+            else
+                hosts.Add(host);
 
-                ViewState.Hosts = hosts;
-                RaiseViewStateChanged();
-            }
-            catch (Exception ex)
-            {
-                Logger.LogWarning(ex, "Failed to refresh host {HostId}.", hostId);
-            }
+            ViewState.Hosts = hosts;
+            UpdateBounds();
+            RaiseViewStateChanged();
+        }
+
+        private void UpdateBounds()
+        {
+            ViewState.MaxRow = ViewState.Hosts.Count == 0 ? 0 : ViewState.Hosts.Max(h => h.Row);
+            ViewState.MaxCol = ViewState.Hosts.Count == 0 ? 0 : ViewState.Hosts.Max(h => h.Column);
         }
 
         protected override void OnDisposing(bool isDisposing)
         {
-            _streamCts?.Cancel();
-            _streamCts = null;
-            _debounceSubscription?.Dispose();
-            _hostChangedSubject.OnCompleted();
+            Stop();
             base.OnDisposing(isDisposing);
         }
-
     }
 }

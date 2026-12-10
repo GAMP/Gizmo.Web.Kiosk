@@ -1,6 +1,9 @@
 using Gizmo.UI;
 using Gizmo.Web.Api.Clients.Builder;
+using Gizmo.Web.Api.Kiosk.Clients;
 using Gizmo.Web.Kiosk.Configuration;
+using Gizmo.Web.Kiosk.Services;
+using Gizmo.Web.Kiosk.ViewServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -24,8 +27,14 @@ static void httpClientConfig(IServiceProvider sp, HttpClient client)
     client.BaseAddress = new Uri(baseUrl);
 }
 
+// The kiosk key from the start url is kept in memory and sent in the kiosk key header
+builder.Services.AddSingleton<KioskKeyProvider>();
+builder.Services.AddSingleton<IKioskKeyProvider>(sp => sp.GetRequiredService<KioskKeyProvider>());
+builder.Services.AddTransient<KioskKeyDelegatingHandler>();
+
 builder.Services.AddSecureWebApiClients("GizmoKiosk", httpClientConfig)
-    .WithMessagePackSerialization();
+    .WithMessagePackSerialization()
+    .WithMessageHandler<KioskKeyDelegatingHandler>();
 
 builder.Services.AddUnsecureWebApiClients("GizmoKioskUnsecured", httpClientConfig)
     .WithMessagePackSerialization();
@@ -36,5 +45,8 @@ var assembly = Assembly.GetExecutingAssembly();
 builder.Services.AddUIServices();
 builder.Services.AddViewStates(assembly);
 builder.Services.AddViewServices(assembly);
+
+// Modules started by the kiosk shell
+builder.Services.AddSingleton<IKioskModuleService>(sp => sp.GetRequiredService<HostStatusViewService>());
 
 await builder.Build().RunAsync();

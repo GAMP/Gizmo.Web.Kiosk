@@ -1,0 +1,60 @@
+@page "/"
+@inherits KioskShellBase
+@using Gizmo.Web.Kiosk.Services
+
+@switch (ViewState.Stage)
+{
+    case KioskShellStage.Wizard:
+        <KioskWizard />
+        break;
+
+    case KioskShellStage.NotConfigured:
+        <div class="kiosk-screen">
+            <div class="kiosk-screen__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.NOT_CONFIGURED_TITLE)]</div>
+            <div class="kiosk-screen__text">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.NOT_CONFIGURED_TEXT)]</div>
+        </div>
+        break;
+
+    case KioskShellStage.OutOfService:
+        <div class="kiosk-screen">
+            <div class="kiosk-screen__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.OUT_OF_SERVICE_TITLE)]</div>
+            <div class="kiosk-screen__text">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.OUT_OF_SERVICE_TEXT)]</div>
+        </div>
+        break;
+
+    case KioskShellStage.Running when ViewState.Settings is not null:
+        <div class="kiosk-shell @(ViewState.Settings.Modes.Count > 1 ? "kiosk-shell--split" : string.Empty)">
+            @foreach (var mode in ViewState.Settings.Modes)
+            {
+                <div class="kiosk-shell__module" @key="mode">
+                    @switch (mode)
+                    {
+                        case KioskMode.Hosts:
+                            <HostStatus />
+                            break;
+                    }
+                </div>
+            }
+        </div>
+        break;
+
+    default:
+        <div class="kiosk-screen">
+            <div class="app-loading__logo">Gizmo Kiosk</div>
+            <div class="app-loading__dots">
+                <div class="app-loading__dot"></div>
+                <div class="app-loading__dot"></div>
+                <div class="app-loading__dot"></div>
+            </div>
+        </div>
+        break;
+}
+
+@if (ViewState.Banner is not null)
+{
+    <div class="kiosk-banner">
+        @(ViewState.Banner == KioskFailureKind.RateLimited
+            ? L[nameof(Gizmo.Web.Kiosk.Resources.Resources.TOO_MANY_ATTEMPTS)]
+            : L[nameof(Gizmo.Web.Kiosk.Resources.Resources.ERROR_CONNECTION)])
+    </div>
+}

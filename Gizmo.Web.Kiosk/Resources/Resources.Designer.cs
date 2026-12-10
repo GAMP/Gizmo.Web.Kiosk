@@ -179,5 +179,101 @@ namespace Gizmo.Web.Kiosk.Resources {
         public static string SESSION_STATE_GRACE {
             get { return ResourceManager.GetString("SESSION_STATE_GRACE", resourceCulture); }
         }
+
+        public static string WIZARD_TITLE {
+            get { return ResourceManager.GetString("WIZARD_TITLE", resourceCulture); }
+        }
+
+        public static string WIZARD_KEY_LABEL {
+            get { return ResourceManager.GetString("WIZARD_KEY_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_KEY_HINT {
+            get { return ResourceManager.GetString("WIZARD_KEY_HINT", resourceCulture); }
+        }
+
+        public static string WIZARD_KEY_REJECTED {
+            get { return ResourceManager.GetString("WIZARD_KEY_REJECTED", resourceCulture); }
+        }
+
+        public static string WIZARD_BRANCH_LABEL {
+            get { return ResourceManager.GetString("WIZARD_BRANCH_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_NO_BRANCHES {
+            get { return ResourceManager.GetString("WIZARD_NO_BRANCHES", resourceCulture); }
+        }
+
+        public static string WIZARD_MODES_LABEL {
+            get { return ResourceManager.GetString("WIZARD_MODES_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_MODES_HINT {
+            get { return ResourceManager.GetString("WIZARD_MODES_HINT", resourceCulture); }
+        }
+
+        public static string MODE_HOSTS {
+            get { return ResourceManager.GetString("MODE_HOSTS", resourceCulture); }
+        }
+
+        public static string WIZARD_LAYOUT_LABEL {
+            get { return ResourceManager.GetString("WIZARD_LAYOUT_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_NO_LAYOUTS {
+            get { return ResourceManager.GetString("WIZARD_NO_LAYOUTS", resourceCulture); }
+        }
+
+        public static string WIZARD_URL_LABEL {
+            get { return ResourceManager.GetString("WIZARD_URL_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_URL_HINT {
+            get { return ResourceManager.GetString("WIZARD_URL_HINT", resourceCulture); }
+        }
+
+        public static string WIZARD_COPY {
+            get { return ResourceManager.GetString("WIZARD_COPY", resourceCulture); }
+        }
+
+        public static string WIZARD_COPIED {
+            get { return ResourceManager.GetString("WIZARD_COPIED", resourceCulture); }
+        }
+
+        public static string WIZARD_COPY_FAILED {
+            get { return ResourceManager.GetString("WIZARD_COPY_FAILED", resourceCulture); }
+        }
+
+        public static string WIZARD_NEXT {
+            get { return ResourceManager.GetString("WIZARD_NEXT", resourceCulture); }
+        }
+
+        public static string WIZARD_BACK {
+            get { return ResourceManager.GetString("WIZARD_BACK", resourceCulture); }
+        }
+
+        public static string TOO_MANY_ATTEMPTS {
+            get { return ResourceManager.GetString("TOO_MANY_ATTEMPTS", resourceCulture); }
+        }
+
+        public static string SERVER_UNREACHABLE {
+            get { return ResourceManager.GetString("SERVER_UNREACHABLE", resourceCulture); }
+        }
+
+        public static string NOT_CONFIGURED_TITLE {
+            get { return ResourceManager.GetString("NOT_CONFIGURED_TITLE", resourceCulture); }
+        }
+
+        public static string NOT_CONFIGURED_TEXT {
+            get { return ResourceManager.GetString("NOT_CONFIGURED_TEXT", resourceCulture); }
+        }
+
+        public static string OUT_OF_SERVICE_TITLE {
+            get { return ResourceManager.GetString("OUT_OF_SERVICE_TITLE", resourceCulture); }
+        }
+
+        public static string OUT_OF_SERVICE_TEXT {
+            get { return ResourceManager.GetString("OUT_OF_SERVICE_TEXT", resourceCulture); }
+        }
     }
 }

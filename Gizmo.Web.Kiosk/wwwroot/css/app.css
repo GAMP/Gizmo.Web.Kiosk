@@ -10,9 +10,247 @@ html, body {
     min-height: 100vh;
 }
 
+/* ── Kiosk lockdown ──────────────────────────────────── */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* ── Shell ───────────────────────────────────────────── */
+.kiosk-shell {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.kiosk-shell--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (orientation: portrait) {
+    .kiosk-shell--split {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.kiosk-shell__module {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── State screens ───────────────────────────────────── */
+.kiosk-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.kiosk-screen__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c8dcff;
+}
+
+.kiosk-screen__text {
+    max-width: 36rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #7090c0;
+}
+
+/* ── Connection banner ───────────────────────────────── */
+.kiosk-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    padding: 0.6rem 1.25rem;
+    background: rgba(120, 30, 30, 0.92);
+    color: #ffd7d7;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+/* ── Setup wizard ────────────────────────────────────── */
+.kiosk-wizard {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.kiosk-wizard__panel {
+    width: 100%;
+    max-width: 32rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: #131726;
+    border: 1px solid #2a3a60;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.kiosk-wizard__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c8dcff;
+}
+
+.kiosk-wizard__step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.kiosk-wizard__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7eb8ff;
+}
+
+.kiosk-wizard__input,
+.kiosk-wizard__url {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: #0d0f1c;
+    color: #e0e0e0;
+    border: 1px solid #3a5a90;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1.05rem;
+}
+
+.kiosk-wizard__input {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.kiosk-wizard__url {
+    resize: none;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.kiosk-wizard__input:focus,
+.kiosk-wizard__url:focus {
+    outline: 2px solid rgba(126, 184, 255, 0.6);
+    outline-offset: 1px;
+}
+
+.kiosk-wizard__hint {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #7090c0;
+}
+
+.kiosk-wizard__error {
+    font-size: 0.85rem;
+    color: #f87171;
+}
+
+.kiosk-wizard__success {
+    font-size: 0.85rem;
+    color: #4ecb80;
+}
+
+.kiosk-wizard__options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.kiosk-wizard__option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    background: #0f1322;
+    border: 1px solid #1e2d4a;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.kiosk-wizard__option:has(input:checked) {
+    background: #1e2d4a;
+    border-color: #3a5a90;
+}
+
+.kiosk-wizard__option input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #5b8dee;
+}
+
+.kiosk-wizard__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.kiosk-wizard__button {
+    min-width: 7rem;
+    padding: 0.65rem 1.25rem;
+    background: transparent;
+    color: #c8dcff;
+    border: 1px solid #3a5a90;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.kiosk-wizard__button--primary {
+    background: #2a5298;
+    border-color: #5b8dee;
+    color: #fff;
+}
+
+.kiosk-wizard__button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
 /* ── Dashboard ───────────────────────────────────────── */
 .dashboard {
-    position: fixed;
+    position: absolute;
     inset: 0;
     overflow: hidden;
 }
@@ -284,31 +522,6 @@ html, body {
     letter-spacing: 0.03em;
     color: #c8dcff;
     font-variant-numeric: tabular-nums;
-}
-
-/* ── PWA install button ──────────────────────────────── */
-.pwa-install-btn {
-    position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    z-index: 200;
-    padding: 0.5rem 1rem;
-    background: #1e2d4a;
-    color: #7eb8ff;
-    border: 1px solid #3a5a90;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-family: inherit;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    opacity: 0.75;
-    transition: opacity 0.2s, background 0.2s;
-}
-
-.pwa-install-btn:hover {
-    opacity: 1;
-    background: #243560;
 }
 
 /* ── Blazor framework ────────────────────────────────── */

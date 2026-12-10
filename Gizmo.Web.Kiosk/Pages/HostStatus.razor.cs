@@ -21,7 +21,7 @@ namespace Gizmo.Web.Kiosk.Pages
         protected int _vpWidth = 1280;
         protected int _vpHeight = 800;
 
-        protected Dictionary<(int, int), HostStatusModel> HostsByCell { get; private set; } = [];
+        protected Dictionary<(int, int), KioskHostStatusModel> HostsByCell { get; private set; } = [];
 
         protected int MaxRow => ViewState.MaxRow;
         protected int MaxCol => ViewState.MaxCol;
@@ -49,8 +49,6 @@ namespace Gizmo.Web.Kiosk.Pages
             return Task.CompletedTask;
         }
 
-        protected bool _canInstall;
-
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
@@ -62,7 +60,6 @@ namespace Gizmo.Web.Kiosk.Pages
                 _selfRef = DotNetObjectReference.Create(this);
                 await JS.InvokeVoidAsync("registerResizeCallback", _selfRef);
 
-                _canInstall = await JS.InvokeAsync<bool>("pwaCanInstall");
                 StateHasChanged();
             }
         }
@@ -73,13 +70,6 @@ namespace Gizmo.Web.Kiosk.Pages
             _vpWidth  = width;
             _vpHeight = height;
             InvokeAsync(StateHasChanged);
-        }
-
-        protected async Task OnInstallClick()
-        {
-            await JS.InvokeAsync<bool>("pwaInstall");
-            _canInstall = await JS.InvokeAsync<bool>("pwaCanInstall");
-            StateHasChanged();
         }
 
         protected void BuildCellMap()
@@ -94,7 +84,7 @@ namespace Gizmo.Web.Kiosk.Pages
             InvokeAsync(StateHasChanged);
         }
 
-        protected static string GetCellClass(HostStatusModel host)
+        protected static string GetCellClass(KioskHostStatusModel host)
         {
             var state = host.IsOutOfOrder || host.IsInMaintenance ? "host-cell--out-of-order"
                       : host.IsLocked                            ? "host-cell--locked"
@@ -104,7 +94,7 @@ namespace Gizmo.Web.Kiosk.Pages
             return host.IsConnected ? state : $"{state} host-cell--offline";
         }
 
-        protected string GetStatusLabel(HostStatusModel host)
+        protected string GetStatusLabel(KioskHostStatusModel host)
         {
             if (host.IsOutOfOrder)    return L[nameof(Gizmo.Web.Kiosk.Resources.Resources.HOST_STATE_OUT_OF_ORDER)];
             if (host.IsInMaintenance) return L[nameof(Gizmo.Web.Kiosk.Resources.Resources.HOST_STATE_MAINTENANCE)];
@@ -112,16 +102,10 @@ namespace Gizmo.Web.Kiosk.Pages
             return L[nameof(Gizmo.Web.Kiosk.Resources.Resources.HOST_STATE_FREE)];
         }
 
-        protected string FormatUsername(string username)
+        protected string FormatUsername(string? username)
         {
-            // Guest usernames are URL-safe base64-encoded GUIDs truncated to 22 chars
-            // (+→-, /→_, no padding). Detect by length and charset.
-            if (username.Length == 22 &&
-                username.All(c => char.IsLetterOrDigit(c) || c == '-' || c == '_'))
-            {
-                return L[nameof(Gizmo.Web.Kiosk.Resources.Resources.USER_GUEST)];
-            }
-            return username;
+            // The server sends no username for guests
+            return username ?? L[nameof(Gizmo.Web.Kiosk.Resources.Resources.USER_GUEST)];
         }
 
         protected string FormatSessionState(Gizmo.Web.Api.Models.UserSessionState state)
@@ -142,6 +126,14 @@ namespace Gizmo.Web.Kiosk.Pages
             return ts.TotalHours >= 1
                 ? $"{(int)ts.TotalHours}h {ts.Minutes}m"
                 : $"{(int)ts.TotalMinutes}m";
+        }
+
+        /// <summary>
+        /// Tile time, time left when the server knows it, otherwise time used.
+        /// </summary>
+        protected static string FormatTileTime(KioskHostSessionModel session)
+        {
+            return FormatTime(session.CreditedTime ?? session.Span);
         }
 
         public void Dispose()

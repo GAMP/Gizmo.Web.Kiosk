@@ -1,13 +1,4 @@
-@page "/"
-@page "/hoststatus"
 @inherits HostStatusBase
-
-@if (_canInstall)
-{
-    <button class="pwa-install-btn" @onclick="OnInstallClick" @onclick:stopPropagation="true">
-        ↓ Install App
-    </button>
-}
 
 <div class="dashboard" @onclick="OnDashboardClick">
     @if (ViewState.IsInitializing == true || ViewState.IsInitialized == null)
@@ -17,13 +8,6 @@
             {
                 <div class="skeleton-cell" style="animation-delay: @(i * 0.04)s"></div>
             }
-        </div>
-    }
-    else if (ViewState.ErrorMessage is not null)
-    {
-        <div class="status-message error">
-            <div class="status-icon">⚠</div>
-            @ViewState.ErrorMessage
         </div>
     }
     else if (!ViewState.Hosts.Any())
@@ -71,7 +55,7 @@
 </div>
 
 @code {
-    private void OnHostClick(Gizmo.Web.Api.Models.HostStatusModel host, int row, int col, int size)
+    private void OnHostClick(Gizmo.Web.Api.Models.KioskHostStatusModel host, int row, int col, int size)
     {
         ViewState.SelectedHostId = ViewState.SelectedHostId == host.HostId ? null : host.HostId;
         _tooltipRow = row;
@@ -115,7 +99,7 @@
 
     private string GetTooltipPosition(int row, int col, int size) => string.Empty;
 
-    private RenderFragment RenderTooltip(Gizmo.Web.Api.Models.HostStatusModel host) => __builder =>
+    private RenderFragment RenderTooltip(Gizmo.Web.Api.Models.KioskHostStatusModel host) => __builder =>
     {
         <div class="host-tooltip__header">
             <span class="host-tooltip__number">#@host.Number</span>
@@ -182,7 +166,7 @@
             : $"{(int)ts.TotalMinutes}m";
     }
 
-    private RenderFragment RenderCard(Gizmo.Web.Api.Models.HostStatusModel host, int size) => __builder =>
+    private RenderFragment RenderCard(Gizmo.Web.Api.Models.KioskHostStatusModel host, int size) => __builder =>
     {
         var small = size < 60;
         <div class="host-cell__number" style="font-size:@(size * 0.28)px">@host.Number</div>
@@ -193,7 +177,7 @@
         @if (host.Sessions.Any())
         {
             var session = host.Sessions.First();
-            <div class="host-cell__time">@FormatTime(session.CreditedTime)</div>
+            <div class="host-cell__time">@FormatTileTime(session)</div>
         }
         else if (!small)
         {

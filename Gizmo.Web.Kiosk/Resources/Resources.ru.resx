@@ -24,4 +24,29 @@
   <data name="SESSION_STATE_PENDING" xml:space="preserve"><value>Ожидание</value></data>
   <data name="SESSION_STATE_GRACE" xml:space="preserve"><value>Льготный период</value></data>
   <data name="USER_GUEST" xml:space="preserve"><value>Гость</value></data>
+
+  <data name="WIZARD_TITLE" xml:space="preserve"><value>Настройка киоска</value></data>
+  <data name="WIZARD_KEY_LABEL" xml:space="preserve"><value>Ключ киоска</value></data>
+  <data name="WIZARD_KEY_HINT" xml:space="preserve"><value>Введите ключ киоска из Gizmo Manager, Конфигурация &gt; Киоск.</value></data>
+  <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Ключ киоска не принят.</value></data>
+  <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Филиал</value></data>
+  <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Филиалы не найдены.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Экраны</value></data>
+  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Выберите один или два. Два экрана показываются рядом в порядке выбора.</value></data>
+  <data name="MODE_HOSTS" xml:space="preserve"><value>Карта компьютеров</value></data>
+  <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Слой</value></data>
+  <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>У этого филиала нет слоёв.</value></data>
+  <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Ссылка киоска</value></data>
+  <data name="WIZARD_URL_HINT" xml:space="preserve"><value>Укажите эту ссылку как стартовую страницу киоска. Она содержит ключ киоска, поэтому передавайте её только тем, кто настраивает киоски.</value></data>
+  <data name="WIZARD_COPY" xml:space="preserve"><value>Копировать ссылку</value></data>
+  <data name="WIZARD_COPIED" xml:space="preserve"><value>Ссылка скопирована.</value></data>
+  <data name="WIZARD_COPY_FAILED" xml:space="preserve"><value>Не удалось скопировать. Выделите ссылку и скопируйте её вручную.</value></data>
+  <data name="WIZARD_NEXT" xml:space="preserve"><value>Далее</value></data>
+  <data name="WIZARD_BACK" xml:space="preserve"><value>Назад</value></data>
+  <data name="TOO_MANY_ATTEMPTS" xml:space="preserve"><value>Слишком много попыток, подождите.</value></data>
+  <data name="SERVER_UNREACHABLE" xml:space="preserve"><value>Не удаётся связаться с сервером. Попробуйте ещё раз.</value></data>
+  <data name="NOT_CONFIGURED_TITLE" xml:space="preserve"><value>Не настроен</value></data>
+  <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Ссылка этого киоска неполная или больше не действует. Обратитесь к персоналу.</value></data>
+  <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Не работает</value></data>
+  <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Этому киоску нужна новая ссылка. Обратитесь к персоналу.</value></data>
 </root>

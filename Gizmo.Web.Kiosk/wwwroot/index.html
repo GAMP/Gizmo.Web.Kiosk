@@ -105,25 +105,36 @@
             navigator.serviceWorker.register('service-worker.js');
         }
 
-        // PWA install prompt
-        window._pwaInstallPrompt = null;
-        window.addEventListener('beforeinstallprompt', e => {
-            e.preventDefault();
-            window._pwaInstallPrompt = e;
-            window.dispatchEvent(new Event('pwaInstallAvailable'));
+        // Kiosk lockdown: no context menu, except in text fields (the setup wizard's link can be copied by hand)
+        document.addEventListener('contextmenu', e => {
+            if (!(e.target instanceof Element) || !e.target.closest('input, textarea')) {
+                e.preventDefault();
+            }
         });
-        window.addEventListener('appinstalled', () => {
-            window._pwaInstallPrompt = null;
-            window.dispatchEvent(new Event('pwaInstallDone'));
+
+        // Idle reset: notifies Blazor once after the given time without touch or key input
+        window._idleRef = null;
+        window._idleTimer = null;
+        window._idleTimeout = 0;
+        ['pointerdown', 'keydown', 'wheel'].forEach(name => {
+            document.addEventListener(name, () => {
+                if (!window._idleRef) return;
+                clearTimeout(window._idleTimer);
+                window._idleTimer = setTimeout(() => {
+                    if (window._idleRef) {
+                        window._idleRef.invokeMethodAsync('OnIdle');
+                    }
+                }, window._idleTimeout);
+            }, { capture: true, passive: true });
         });
-        window.pwaInstall = async () => {
-            if (!window._pwaInstallPrompt) return false;
-            window._pwaInstallPrompt.prompt();
-            const { outcome } = await window._pwaInstallPrompt.userChoice;
-            if (outcome === 'accepted') window._pwaInstallPrompt = null;
-            return outcome === 'accepted';
+        window.registerIdleCallback = (dotNetRef, timeoutMs) => {
+            window._idleRef = dotNetRef;
+            window._idleTimeout = timeoutMs;
         };
-        window.pwaCanInstall = () => !!window._pwaInstallPrompt;
+        window.unregisterIdleCallback = () => {
+            clearTimeout(window._idleTimer);
+            window._idleRef = null;
+        };
 
         // Resize observer: notifies Blazor when the window size changes (debounced)
         window._resizeRef = null;
