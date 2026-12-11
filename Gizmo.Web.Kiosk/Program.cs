@@ -46,7 +46,11 @@ builder.Services.AddUIServices();
 builder.Services.AddViewStates(assembly);
 builder.Services.AddViewServices(assembly);
 
+// Card numbers from every input source, read only while the queue module runs
+builder.Services.AddSingleton<KioskCardReader>();
+
 // Modules started by the kiosk shell
 builder.Services.AddSingleton<IKioskModuleService>(sp => sp.GetRequiredService<HostStatusViewService>());
+builder.Services.AddSingleton<IKioskModuleService>(sp => sp.GetRequiredService<QueueViewService>());
 
 await builder.Build().RunAsync();

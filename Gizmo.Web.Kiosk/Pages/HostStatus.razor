@@ -1,6 +1,6 @@
 @inherits HostStatusBase
 
-<div class="dashboard" @onclick="OnDashboardClick">
+<div class="dashboard" @ref="Dashboard" @onclick="OnDashboardClick">
     @if (ViewState.IsInitializing == true || ViewState.IsInitialized == null)
     {
         <div class="skeleton-grid">
@@ -85,14 +85,14 @@
         var cellRight = cellLeft + size;
         var cellBottom = cellTop + size;
 
-        var flipX = cellRight + TooltipGap + TooltipWidth > _vpWidth;
-        var flipY = cellTop + 200 > _vpHeight;
+        var flipX = cellRight + TooltipGap + TooltipWidth > _slotWidth;
+        var flipY = cellTop + 200 > _slotHeight;
 
         var x = flipX ? cellLeft - TooltipGap - TooltipWidth : cellRight + TooltipGap;
         var y = flipY ? cellBottom - 200 : cellTop;
 
-        // Clamp to viewport
-        y = Math.Max(GapPx, Math.Min(y, _vpHeight - 210));
+        // Clamp to the map's slot
+        y = Math.Max(GapPx, Math.Min(y, _slotHeight - 210));
 
         return $"left:{x}px; top:{y}px;";
     }

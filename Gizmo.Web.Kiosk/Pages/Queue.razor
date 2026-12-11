@@ -1,0 +1,112 @@
+@inherits QueueBase
+
+<div class="queue">
+    @if (ViewState.ReadyEntries.Count > 0)
+    {
+        <div class="queue-ready">
+            <div class="queue-ready__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_GO_NOW)]</div>
+            <div class="queue-ready__entries">
+                @foreach (var entry in ViewState.ReadyEntries)
+                {
+                    var readyTimeLeft = GetReadyTimeLeft(entry);
+                    var isTurnPassed = IsTurnPassed(entry);
+                    <div class="queue-ready__entry @(isTurnPassed ? "queue-ready__entry--passed" : string.Empty)">
+                        <div class="queue-ready__name">@entry.Username</div>
+                        <div class="queue-ready__host">@(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_PC), FormatNumber(entry.ExpectedHostNumber)])</div>
+                        @if (isTurnPassed)
+                        {
+                            <div class="queue-ready__time">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_TURN_PASSED)]</div>
+                        }
+                        else if (readyTimeLeft.HasValue)
+                        {
+                            <div class="queue-ready__time">@FormatCountdown(readyTimeLeft.Value)</div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="queue-list">
+        @if (ViewState.WaitingEntries.Count > 0)
+        {
+            <div class="queue-row queue-row--header">
+                <div class="queue-row__position">#</div>
+                <div class="queue-row__name">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_COLUMN_NAME)]</div>
+                <div class="queue-row__time">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_COLUMN_WAITED)]</div>
+                <div class="queue-row__time">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_COLUMN_ESTIMATE)]</div>
+                <div class="queue-row__host">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_COLUMN_PC)]</div>
+            </div>
+        }
+
+        <div class="queue-list__body" @ref="ListBody">
+            @if (ViewState.IsInitialized != true)
+            {
+                <div class="queue-empty">
+                    <div class="app-loading__dots">
+                        <div class="app-loading__dot"></div>
+                        <div class="app-loading__dot"></div>
+                        <div class="app-loading__dot"></div>
+                    </div>
+                </div>
+            }
+            else if (ViewState.WaitingEntries.Count == 0 && ViewState.ReadyEntries.Count == 0)
+            {
+                <div class="queue-empty">
+                    @if (ViewState.FreeHostCount > 0)
+                    {
+                        <div class="queue-empty__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_EMPTY_TITLE)]</div>
+                        <div class="queue-empty__text">@(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_FREE_PCS), ViewState.FreeHostCount])</div>
+                    }
+                    else
+                    {
+                        <div class="queue-empty__title">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_ALL_BUSY)]</div>
+                    }
+                </div>
+            }
+            else
+            {
+                @foreach (var entry in GetPageEntries())
+                {
+                    <div class="queue-row">
+                        <div class="queue-row__position">@entry.Position</div>
+                        <div class="queue-row__name">@entry.Username</div>
+                        <div class="queue-row__time">@FormatWaited(entry)</div>
+                        <div class="queue-row__time">@FormatEstimate(entry.EstimatedWaitTime)</div>
+                        <div class="queue-row__host">@FormatNumber(entry.ExpectedHostNumber)</div>
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="queue-list__pages">
+            @if (ViewState.PageCount > 1)
+            {
+                <span>@(ViewState.PageIndex + 1) / @ViewState.PageCount</span>
+            }
+        </div>
+    </div>
+
+    <div class="queue-scan">
+        <div class="queue-scan__instruction">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.QUEUE_SCAN_INSTRUCTION)]</div>
+        @if (ViewState.IsCardReaderDisconnected)
+        {
+            <div class="queue-scan__warning">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.CARD_READER_NOT_CONNECTED)]</div>
+        }
+        <div class="queue-scan__dots">@(new string('•', Math.Min(ViewState.PendingLength, MaxPendingDots)))</div>
+    </div>
+
+    @if (ViewState.Banner is not null)
+    {
+        var (title, text) = GetBannerText(ViewState.Banner);
+        <div class="queue-banner @GetBannerClass(ViewState.Banner)">
+            <div class="queue-banner__card">
+                <div class="queue-banner__title">@title</div>
+                @if (text is not null)
+                {
+                    <div class="queue-banner__text">@text</div>
+                }
+            </div>
+        </div>
+    }
+</div>

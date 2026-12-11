@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Näkymät</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Valitse yksi tai kaksi. Kaksi näkymää näytetään rinnakkain valintajärjestyksessä.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Konekartta</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Jono</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Asettelu</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Tällä toimipisteellä ei ole asetteluja.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Kioskin linkki</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Tämä kioskin linkki on puutteellinen tai ei ole enää voimassa. Kysy henkilökunnalta.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Poissa käytöstä</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Tämä kioski tarvitsee uuden linkin. Kysy henkilökunnalta.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Lue korttisi liittyäksesi jonoon tai poistuaksesi siitä</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Mene nyt</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>Kone {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Vuoro meni ohi</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Nimi</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Odotettu</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Arvioitu odotus</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>Kone</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>noin {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Ei jonoa</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Vapaita koneita: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Kaikki koneet ovat käytössä – liity jonoon lukemalla korttisi</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Olet jonossa sijalla {0}</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Arvioitu odotus: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Poistuit jonosta</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Mene nyt – kone {0} on vapaa</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Korttia ei tunnistettu. Kysy henkilökunnalta.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Tilisi on estetty {0} asti.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Tilisi on estetty. Kysy henkilökunnalta.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Et voi liittyä jonoon nyt – ikäryhmäsi peliaika ei ole voimassa.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Olet jo kirjautuneena koneelle täällä.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Tililläsi ei voi käyttää täkäläisiä koneita. Kysy henkilökunnalta.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Lukeminen epäonnistui – yritä uudelleen.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Kortinlukija</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Käytä sarjaporttiin (COM) liitettyä kortinlukijaa</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Näppäimistön tavoin kirjoittavat kortinlukijat eivät tarvitse asetuksia. Ota tämä käyttöön vain lukijalle, joka liitetään sarjaporttina.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Tämä selain ei pääse sarjaportteihin, joten tunnistus ei ole käytettävissä. Se vaatii Chromen tai Edgen ja kioskisivun HTTPS-yhteydellä.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Tunnista lukija</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Ainoa sallittu portti</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Siirtonopeus (baud)</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>IT: salli tämä lukija osoitteelle {0} Edge-käytännöllä {1} (valmistajan tunnus {2}, tuotetunnus {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Tällä portilla ei ole USB-tunnuksia. Kioski käyttää ainoaa osoitteelle {0} sallittua sarjaporttia; IT voi sallia sen Edge-käytännöllä {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Tunnistus näyttää tämän tietokoneen sarjaportit. Ilman sitä kioski käyttää ainoaa sen osoitteelle sallittua sarjaporttia.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Lukijaa ei voitu tunnistaa.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Kortinlukija ei ole yhteydessä – kysy henkilökunnalta</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Käytä kioskitilassa</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Kopioi</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Kopioitu</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Kopiointi epäonnistui. Valitse komento ja kopioi se käsin.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Erillinen Windows-tietokone (suositus)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>Avaa Windowsin asetuksista Tilit › Muut käyttäjät › Määritä kioski (Windows Pro, Enterprise tai Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Anna kioskitilille nimi, valitse Microsoft Edge ja sitten ”Digitaalisena kylttinä tai vuorovaikutteisena näyttönä”.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Liitä kioskin linkki. Windows avaa sen koko näytölle, kun kioskitili kirjautuu sisään, ja käynnistää sen uudelleen, jos se suljetaan.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Pikakuvake (mikä tahansa Windows-tietokone)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Jos haluat sen käynnistyvän Windowsin mukana, lisää tällä komennolla tehty pikakuvake Käynnistys-kansioon (Win+R ja sitten shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Joissakin järjestelmissä selaimen nimi on chromium-browser. Raspberry Pi OS:ssä lisää komento tiedostoon ~/.config/labwc/autostart, niin se käynnistyy työpöydän mukana.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Poistu kioskitilasta painamalla Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Avaa Asetukset › Käyttöapu › Ohjattu käyttö, ota se käyttöön ja aseta pääsykoodi.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Avaa kioskin linkki Safarissa.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Paina yläpainiketta kolme kertaa (vanhemmissa iPadeissa kotipainiketta) ja napauta Aloita.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Lopeta painamalla uudelleen kolme kertaa ja syöttämällä pääsykoodi. Safarin osoiterivi jää näkyviin.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>Ota asetuksista käyttöön sovelluksen kiinnitys, yleensä kohdassa Tietoturva (sijainti ja nimi vaihtelevat laitteen mukaan).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Avaa kioskin linkki Chromessa.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Avaa Yleiskatsaus (pyyhkäise ylös ja pidä), napauta Chromen kuvaketta sen esikatselun yläreunassa ja napauta Kiinnitä.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Chromen osoiterivi jää näkyviin. Koko näytön kioskiin käytä kioskiselainsovellusta tai laitehallintaa kioskin linkin kanssa.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Sarjaporttikortinlukija: Edgen kioskitila unohtaa luvat joka käynnistyksessä, joten IT:n on sallittava lukija osoitteelle {0} Edge-käytännöllä {1} (USB-lukija, Tunnista lukija -toiminnon näyttämillä valmistajan ja tuotteen tunnuksilla) tai {2} (lukija ilman USB-tunnuksia).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Sarjaporttikortinlukija: avaa tämä käyttöönottosivu Chromessa kioskitietokoneella ja käytä Tunnista lukija -toimintoa kerran. Jos lukija katoaa uudelleenkäynnistyksen jälkeen, IT voi sallia sen osoitteelle {0} Chrome-käytännöllä {1} tai {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Sarjaporttikortinlukijat vaativat Chromen tai Edgen tietokoneella. Käytä tässä kortinlukijaa, joka kirjoittaa kuin näppäimistö.</value></data>
 </root>

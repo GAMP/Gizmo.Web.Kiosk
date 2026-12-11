@@ -1,0 +1,108 @@
+@inherits KioskBrowserGuideBase
+
+<div class="kiosk-guide">
+    <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TITLE)]</div>
+
+    <div class="kiosk-guide__tabs" role="tablist">
+        @foreach (var tab in Tabs)
+        {
+            var currentTab = tab;
+            var isSelected = currentTab == SelectedTab;
+            <button type="button"
+                    role="tab"
+                    aria-selected="@(isSelected ? "true" : "false")"
+                    class="kiosk-guide__tab @(isSelected ? "kiosk-guide__tab--selected" : string.Empty)"
+                    @onclick="() => SelectTab(currentTab)">
+                @GetTabName(currentTab)
+            </button>
+        }
+    </div>
+
+    <div class="kiosk-guide__content" role="tabpanel">
+        @switch (SelectedTab)
+        {
+            case GuideTab.Edge:
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_TITLE)]</div>
+                <ol class="kiosk-guide__steps">
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_STEP_1)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_STEP_2)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_STEP_3)]</li>
+                </ol>
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SHORTCUT_TITLE)]</div>
+                @RenderCommand(EdgeCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
+                @RenderSerialWarning(GetSerialPolicyNote(nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_EDGE)))
+                break;
+
+            case GuideTab.Chrome:
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_WINDOWS_TITLE)]</div>
+                @RenderCommand(ChromeWindowsCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_LINUX_TITLE)]</div>
+                @RenderCommand(ChromeLinuxCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_CHROMIUM_HINT)]</div>
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
+                @RenderSerialWarning(GetSerialPolicyNote(nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_CHROME)))
+                break;
+
+            case GuideTab.Firefox:
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_WINDOWS_TITLE)]</div>
+                @RenderCommand(FirefoxWindowsCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_LINUX_TITLE)]</div>
+                @RenderCommand(FirefoxLinuxCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
+                @* TODO: serial note - Firefox 151+ desktop (May 2026) has Web Serial, write the note after the kiosk is tried in Firefox *@
+                break;
+
+            case GuideTab.IPad:
+                <ol class="kiosk-guide__steps">
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_STEP_1)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_STEP_2)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_STEP_3)]</li>
+                </ol>
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_HINT)]</div>
+                @RenderSerialWarning(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_KEYBOARD_ONLY)])
+                break;
+
+            case GuideTab.Android:
+                <ol class="kiosk-guide__steps">
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_STEP_1)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_STEP_2)]</li>
+                    <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_STEP_3)]</li>
+                </ol>
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_HINT)]</div>
+                @RenderSerialWarning(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_KEYBOARD_ONLY)])
+                break;
+        }
+    </div>
+</div>
+
+@code {
+    private RenderFragment RenderCommand(string command) => __builder =>
+    {
+        <div class="kiosk-guide__command">
+            <code class="kiosk-guide__code">@command</code>
+            <button type="button"
+                    class="kiosk-wizard__button"
+                    @onclick="() => CopyAsync(command)">
+                @(CopiedCommand == command && IsCopied == true
+                    ? L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_COPIED)]
+                    : L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_COPY)])
+            </button>
+        </div>
+        @if (CopiedCommand == command && IsCopied == false)
+        {
+            <div class="kiosk-wizard__error">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_COPY_FAILED)]</div>
+        }
+    };
+
+    private RenderFragment RenderSerialWarning(string text) => __builder =>
+    {
+        @if (IsSerial)
+        {
+            <div class="kiosk-guide__warning">@text</div>
+        }
+    };
+}

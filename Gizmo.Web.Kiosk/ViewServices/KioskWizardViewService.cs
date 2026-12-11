@@ -126,7 +126,7 @@ namespace Gizmo.Web.Kiosk.ViewServices
 
             if (!ViewState.Modes.Contains(KioskMode.Hosts))
             {
-                Finish();
+                await GoToQueueOrFinishAsync();
                 return;
             }
 
@@ -149,23 +149,88 @@ namespace Gizmo.Web.Kiosk.ViewServices
             RaiseViewStateChanged();
         }
 
-        public void SubmitLayout()
+        public async Task SubmitLayoutAsync()
         {
             if (ViewState.LayoutId is null)
                 return;
 
+            await GoToQueueOrFinishAsync();
+        }
+
+        public void SetUseSerial(bool useSerial)
+        {
+            ViewState.UseSerial = useSerial;
+            ViewState.ErrorMessage = null;
+            RaiseViewStateChanged();
+        }
+
+        public void SetSerialBaudRate(int baudRate)
+        {
+            if (baudRate <= 0)
+                return;
+
+            ViewState.SerialBaudRate = baudRate;
+            RaiseViewStateChanged();
+        }
+
+        /// <summary>
+        /// Opens the browser's port picker and takes the usb ids of the picked port.
+        /// </summary>
+        /// <remarks>
+        /// The picker lists the serial ports of the computer running the wizard.
+        /// </remarks>
+        public async Task DetectSerialPortAsync()
+        {
+            if (ViewState.IsBusy)
+                return;
+
+            ViewState.ErrorMessage = null;
+
+            KioskSerialPortInfo? port;
+
+            try
+            {
+                port = await _jsRuntime.InvokeAsync<KioskSerialPortInfo?>("kioskSerialReader.detect");
+            }
+            catch (JSException ex)
+            {
+                Logger.LogWarning(ex, "Failed to detect the serial card reader.");
+                ViewState.ErrorMessage = _localizer[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_DETECT_FAILED)];
+                RaiseViewStateChanged();
+                return;
+            }
+
+            //cancelled in the port picker
+            if (port is null)
+            {
+                RaiseViewStateChanged();
+                return;
+            }
+
+            ViewState.SerialUsbVendorId = port.UsbVendorId;
+            ViewState.SerialUsbProductId = port.UsbVendorId.HasValue ? port.UsbProductId : null;
+            ViewState.IsSerialPortWithoutUsbIds = !port.UsbVendorId.HasValue;
+            RaiseViewStateChanged();
+        }
+
+        public void SubmitQueue()
+        {
             Finish();
         }
 
         public void Back()
         {
+            var hasHosts = ViewState.Modes.Contains(KioskMode.Hosts);
+            var hasQueue = ViewState.Modes.Contains(KioskMode.Queue);
+
             ViewState.ErrorMessage = null;
             ViewState.Step = ViewState.Step switch
             {
                 KioskWizardStep.Branch => KioskWizardStep.Key,
                 KioskWizardStep.Modes => KioskWizardStep.Branch,
                 KioskWizardStep.Layout => KioskWizardStep.Modes,
-                KioskWizardStep.Done => ViewState.Modes.Contains(KioskMode.Hosts) ? KioskWizardStep.Layout : KioskWizardStep.Modes,
+                KioskWizardStep.Queue => hasHosts ? KioskWizardStep.Layout : KioskWizardStep.Modes,
+                KioskWizardStep.Done => hasQueue ? KioskWizardStep.Queue : hasHosts ? KioskWizardStep.Layout : KioskWizardStep.Modes,
                 _ => KioskWizardStep.Key,
             };
             RaiseViewStateChanged();
@@ -197,13 +262,45 @@ namespace Gizmo.Web.Kiosk.ViewServices
                 return;
 
             var layoutId = ViewState.Modes.Contains(KioskMode.Hosts) ? ViewState.LayoutId : null;
-            var settings = new KioskUrlSettings(branchId, ViewState.Modes.ToList(), layoutId, ViewState.Key);
+
+            var serial = ViewState.Modes.Contains(KioskMode.Queue) && ViewState.UseSerial
+                ? new KioskSerialSettings(ViewState.SerialUsbVendorId, ViewState.SerialUsbProductId, ViewState.SerialBaudRate)
+                : null;
+
+            var settings = new KioskUrlSettings(branchId, ViewState.Modes.ToList(), layoutId, ViewState.Key, serial);
 
             ViewState.Url = settings.ToUrl(_navigationManager.BaseUri);
             ViewState.IsCopied = null;
             ViewState.ErrorMessage = null;
             ViewState.Step = KioskWizardStep.Done;
             RaiseViewStateChanged();
+        }
+
+        private async Task GoToQueueOrFinishAsync()
+        {
+            if (!ViewState.Modes.Contains(KioskMode.Queue))
+            {
+                Finish();
+                return;
+            }
+
+            ViewState.IsSerialSupported ??= await IsSerialSupportedAsync();
+            ViewState.ErrorMessage = null;
+            ViewState.Step = KioskWizardStep.Queue;
+            RaiseViewStateChanged();
+        }
+
+        private async Task<bool> IsSerialSupportedAsync()
+        {
+            try
+            {
+                return await _jsRuntime.InvokeAsync<bool>("kioskSerialReader.isSupported");
+            }
+            catch (JSException ex)
+            {
+                Logger.LogWarning(ex, "Failed to check serial port support.");
+                return false;
+            }
         }
 
         private async Task RunAsync(Func<CancellationToken, Task> action)

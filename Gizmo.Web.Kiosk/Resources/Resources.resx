@@ -38,6 +38,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Screens</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Pick one or two. Two screens are shown side by side in the order picked.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Host map</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Queue</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>This branch has no layouts.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Kiosk link</value></data>
@@ -53,4 +54,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>This kiosk link is incomplete or no longer valid. Please ask staff.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Out of service</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>This kiosk needs a new link. Please ask staff.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Scan your card to join or leave the queue</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Go now</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Turn passed</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Name</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Waited</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Est. wait</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>about {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>No queue</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Free PCs: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>All PCs are busy – scan to join</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>You're #{0} in the queue</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Estimated wait: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>You left the queue</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Go now – PC {0} is free</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Card not recognised. Please ask staff.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Your account is suspended until {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Your account is suspended. Please ask staff.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>You can't join now – outside the playing hours for your age.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>You're already logged in at a PC here.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Your account can't use the PCs here. Please ask staff.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Scan failed – please try again.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Card reader</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Use a serial (COM port) card reader</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Card readers that type like a keyboard need no setup. Turn this on only for a reader that connects as a serial port.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>This browser cannot access serial ports, so Detect is not available. It needs Chrome or Edge, and the kiosk page over HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Detect reader</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Only allowed port</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Baud rate</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>IT: allow this reader for {0} with the Edge policy {1} (vendor ID {2}, product ID {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>This port has no USB IDs. The kiosk uses the only serial port allowed for {0}; IT can allow it with the Edge policy {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Detect lists the serial ports of this computer. Without it, the kiosk uses the only serial port allowed for its address.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>The reader could not be detected.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Card reader not connected – please ask staff</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Run it as a kiosk</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Copy</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Copied</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Copy failed. Select the command and copy it by hand.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Dedicated Windows PC (recommended)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>In Windows Settings open Accounts › Other users › Set up a kiosk (Windows Pro, Enterprise or Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Name the kiosk account, choose Microsoft Edge and then "As a digital sign or interactive display".</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Paste the kiosk link. Windows opens it full screen when the kiosk account signs in and restarts it if it is closed.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Shortcut (any Windows PC)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>To start it with Windows, put a shortcut with this command in the Startup folder (Win+R, then shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Some systems name the browser chromium-browser. On Raspberry Pi OS, add the command to ~/.config/labwc/autostart to start it with the desktop.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>To leave kiosk mode, press Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>In Settings open Accessibility › Guided Access, turn it on and set a passcode.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Open the kiosk link in Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Triple-click the top button (the Home button on older iPads) and tap Start.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>To end, triple-click again and enter the passcode. Safari's address bar stays visible.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>In Settings turn on App pinning, usually under Security (the place and name vary by device).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Open the kiosk link in Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Open Overview (swipe up and hold), tap the Chrome icon at the top of its preview and tap Pin.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Chrome's address bar stays visible. For a full-screen kiosk use a kiosk browser app or your device management with the kiosk link.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Serial card reader: Edge kiosk mode forgets permissions at every start, so IT has to allow the reader for {0} with the Edge policy {1} (USB reader, by the vendor and product ID that Detect reader shows) or {2} (reader without USB IDs).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Serial card reader: open this setup page in Chrome on the kiosk PC and use Detect reader once. If the reader is lost after a restart, IT can allow it for {0} with the Chrome policy {1} or {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Serial card readers need Chrome or Edge on a computer. Here use a card reader that types like a keyboard.</value></data>
 </root>

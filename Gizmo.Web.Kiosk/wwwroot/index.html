@@ -98,6 +98,7 @@
         <a href="." class="reload">Reload</a>
         <span class="dismiss">🗙</span>
     </div>
+    <script src="js/kiosk-serial.js"></script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
     <script>
         // Register service worker
@@ -136,22 +137,55 @@
             window._idleRef = null;
         };
 
-        // Resize observer: notifies Blazor when the window size changes (debounced)
-        window._resizeRef = null;
-        window._resizeTimer = null;
-        window.registerResizeCallback = (dotNetRef) => {
-            window._resizeRef = dotNetRef;
-            window.addEventListener('resize', () => {
-                clearTimeout(window._resizeTimer);
-                window._resizeTimer = setTimeout(() => {
-                    if (window._resizeRef) {
-                        window._resizeRef.invokeMethodAsync('OnWindowResize', window.innerWidth, window.innerHeight);
-                    }
-                }, 250);
+        // Element size observer: notifies Blazor of an element's size at once and after changes (debounced), so a module sizes from its own slot
+        window._sizeObservers = new Map();
+        window._sizeObserverId = 0;
+        window.observeElementSize = (element, dotNetRef, methodName) => {
+            const id = ++window._sizeObserverId;
+            let timer = null;
+            let isFirst = true;
+            const notify = () => {
+                if (!element.isConnected) return;
+                dotNetRef.invokeMethodAsync(methodName, element.clientWidth, element.clientHeight).catch(() => { });
+            };
+            const observer = new ResizeObserver(() => {
+                if (isFirst) {
+                    isFirst = false;
+                    notify();
+                    return;
+                }
+                clearTimeout(timer);
+                timer = setTimeout(notify, 150);
             });
+            observer.observe(element);
+            window._sizeObservers.set(id, () => {
+                clearTimeout(timer);
+                observer.disconnect();
+            });
+            return id;
         };
-        window.unregisterResizeCallback = () => {
-            window._resizeRef = null;
+        window.unobserveElementSize = (id) => {
+            const stop = window._sizeObservers.get(id);
+            if (!stop) return;
+            stop();
+            window._sizeObservers.delete(id);
+        };
+
+        // Card reader: forwards single characters, Enter, Backspace and Escape to Blazor while the queue is on screen
+        window._cardReaderRef = null;
+        document.addEventListener('keydown', e => {
+            if (!window._cardReaderRef || typeof e.key !== 'string' || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+            if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace' || e.key === 'Escape') {
+                window._cardReaderRef.invokeMethodAsync('OnKey', e.key).catch(() => { });
+            }
+        }, { capture: true });
+        window.kioskCardReader = {
+            start: (dotNetRef) => {
+                window._cardReaderRef = dotNetRef;
+            },
+            stop: () => {
+                window._cardReaderRef = null;
+            }
         };
 
         // Apply persisted culture before Blazor starts so satellite assemblies load correctly

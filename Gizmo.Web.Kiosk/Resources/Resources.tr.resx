@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Ekranlar</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Bir veya iki tane seçin. İki ekran seçim sırasına göre yan yana gösterilir.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Bilgisayar haritası</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Sıra</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Düzen</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Bu şubenin düzeni yok.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Kiosk bağlantısı</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Bu kiosk bağlantısı eksik veya artık geçerli değil. Lütfen personele sorun.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Hizmet dışı</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Bu kioskun yeni bir bağlantıya ihtiyacı var. Lütfen personele sorun.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Sıraya girmek veya sıradan çıkmak için kartınızı okutun</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Şimdi gidin</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Sıranız geçti</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Ad</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Bekledi</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Tahmini bekleme</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>yaklaşık {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Sıra yok</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Boş PC: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Tüm PC'ler dolu – sıraya girmek için kartınızı okutun</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Sıradaki yeriniz: {0}</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Tahmini bekleme: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Sıradan çıktınız</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Şimdi gidin – PC {0} boş</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Kart tanınmadı. Lütfen personele sorun.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Hesabınız {0} tarihine kadar askıya alındı.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Hesabınız askıya alındı. Lütfen personele sorun.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Şu anda sıraya giremezsiniz – yaşınız için izin verilen saatlerin dışında.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Burada zaten bir PC'de oturum açtınız.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Hesabınız buradaki PC'leri kullanamaz. Lütfen personele sorun.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Okuma başarısız – lütfen tekrar deneyin.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Kart okuyucu</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Seri (COM bağlantı noktası) kart okuyucu kullan</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Klavye gibi yazan kart okuyucular ayar gerektirmez. Bunu yalnızca seri bağlantı noktası olarak bağlanan bir okuyucu için açın.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Bu tarayıcı seri bağlantı noktalarına erişemiyor, bu yüzden Algıla kullanılamıyor. Chrome veya Edge ve HTTPS üzerinden kiosk sayfası gerekir.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Okuyucuyu algıla</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>İzin verilen tek bağlantı noktası</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Baud hızı</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>BT: bu okuyucuya {0} için Edge ilkesi {1} ile izin verin (satıcı kimliği {2}, ürün kimliği {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Bu bağlantı noktasının USB kimliği yok. Kiosk, {0} için izin verilen tek seri bağlantı noktasını kullanır; BT buna Edge ilkesi {1} ile izin verebilir.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Algıla, bu bilgisayarın seri bağlantı noktalarını listeler. Algılamadan kiosk, adresi için izin verilen tek seri bağlantı noktasını kullanır.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Okuyucu algılanamadı.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Kart okuyucu bağlı değil – lütfen personele sorun</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Kiosk olarak çalıştır</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Kopyalandı</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Kopyalama başarısız. Komutu seçip elle kopyalayın.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Ayrılmış Windows bilgisayar (önerilen)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>Windows Ayarları'nda Hesaplar › Diğer kullanıcılar › Bilgi noktası ayarla'yı açın (Windows Pro, Enterprise veya Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Kiosk hesabına bir ad verin, Microsoft Edge'i ve ardından "Dijital tabela veya etkileşimli ekran olarak" seçeneğini seçin.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Kiosk bağlantısını yapıştırın. Windows, kiosk hesabı oturum açtığında bağlantıyı tam ekran açar ve kapatılırsa yeniden açar.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Kısayol (herhangi bir Windows bilgisayar)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Windows ile başlaması için bu komutla bir kısayolu Başlangıç klasörüne koyun (Win+R, ardından shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Bazı sistemlerde tarayıcının adı chromium-browser'dır. Raspberry Pi OS'ta masaüstüyle başlaması için komutu ~/.config/labwc/autostart dosyasına ekleyin.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Kiosk modundan çıkmak için Alt+F4 tuşlarına basın.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Ayarlar'da Erişilebilirlik › Rehberli Erişim'i açın, etkinleştirin ve bir parola belirleyin.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Kiosk bağlantısını Safari'de açın.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Üst düğmeye üç kez basın (eski iPad'lerde Ana Ekran düğmesine) ve Başlat'a dokunun.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Bitirmek için yeniden üç kez basın ve parolayı girin. Safari'nin adres çubuğu görünür kalır.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>Ayarlar'da uygulama sabitlemeyi açın; genellikle Güvenlik altındadır (yeri ve adı cihaza göre değişir).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Kiosk bağlantısını Chrome'da açın.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Genel bakışı açın (yukarı kaydırıp basılı tutun), önizlemenin üstündeki Chrome simgesine ve ardından Sabitle'ye dokunun.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Chrome'un adres çubuğu görünür kalır. Tam ekran kiosk için kiosk bağlantısıyla bir kiosk tarayıcı uygulaması veya cihaz yönetiminizi kullanın.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Seri kart okuyucu: Edge kiosk modu izinleri her başlangıçta unutur, bu yüzden BT'nin okuyucuya {0} için Edge ilkesi {1} (USB okuyucu, Okuyucuyu algıla'nın gösterdiği satıcı ve ürün kimliğiyle) veya {2} (USB kimliği olmayan okuyucu) ile izin vermesi gerekir.</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Seri kart okuyucu: bu kurulum sayfasını kiosk bilgisayarında Chrome'da açın ve Okuyucuyu algıla'yı bir kez kullanın. Okuyucu yeniden başlatmadan sonra kaybolursa BT buna {0} için Chrome ilkesi {1} veya {2} ile izin verebilir.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Seri kart okuyucular bir bilgisayarda Chrome veya Edge gerektirir. Burada klavye gibi yazan bir kart okuyucu kullanın.</value></data>
 </root>

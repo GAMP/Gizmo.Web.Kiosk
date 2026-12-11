@@ -33,6 +33,11 @@ namespace Gizmo.Web.Kiosk.ViewStates
         /// Final page with the kiosk url.
         /// </summary>
         Done = 4,
+
+        /// <summary>
+        /// Card reader of the queue mode.
+        /// </summary>
+        Queue = 5,
     }
 
     [Register]
@@ -82,6 +87,36 @@ namespace Gizmo.Web.Kiosk.ViewStates
         /// Gets or sets selected host layout id.
         /// </summary>
         public int? LayoutId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating that the queue reads a serial card reader.
+        /// </summary>
+        public bool UseSerial { get; set; }
+
+        /// <summary>
+        /// Gets or sets the usb vendor id of the detected serial port, null to use the only allowed port.
+        /// </summary>
+        public int? SerialUsbVendorId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the usb product id of the detected serial port.
+        /// </summary>
+        public int? SerialUsbProductId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating that the detected serial port has no usb ids.
+        /// </summary>
+        public bool IsSerialPortWithoutUsbIds { get; set; }
+
+        /// <summary>
+        /// Gets or sets the serial port baud rate.
+        /// </summary>
+        public int SerialBaudRate { get; set; } = KioskSerialSettings.DefaultBaudRate;
+
+        /// <summary>
+        /// Gets or sets a value indicating that this browser can access serial ports, null before it was checked.
+        /// </summary>
+        public bool? IsSerialSupported { get; set; }
 
         /// <summary>
         /// Gets or sets the kiosk start url, set on the final step.

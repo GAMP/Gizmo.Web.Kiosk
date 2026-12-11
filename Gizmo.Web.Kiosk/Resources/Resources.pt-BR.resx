@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Telas</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Escolha uma ou duas. Duas telas são exibidas lado a lado na ordem escolhida.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Mapa de máquinas</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Fila</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Esta filial não tem layouts.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Link do quiosque</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Este link do quiosque está incompleto ou não é mais válido. Pergunte à equipe.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Fora de serviço</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Este quiosque precisa de um novo link. Pergunte à equipe.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Passe seu cartão para entrar ou sair da fila</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Vá agora</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Sua vez passou</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Nome</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Aguardou</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Espera est.</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>cerca de {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Sem fila</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>PCs livres: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Todos os PCs estão ocupados – passe o cartão para entrar na fila</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Você é o nº {0} na fila</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Espera estimada: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Você saiu da fila</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Vá agora – o PC {0} está livre</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Cartão não reconhecido. Pergunte à equipe.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Sua conta está suspensa até {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Sua conta está suspensa. Pergunte à equipe.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Você não pode entrar agora – fora do horário para a sua idade.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Você já está conectado em um PC aqui.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Sua conta não pode usar os PCs daqui. Pergunte à equipe.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>A leitura falhou – tente novamente.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Leitor de cartões</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Usar um leitor de cartões serial (porta COM)</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Leitores que digitam como um teclado não precisam de configuração. Ative isto apenas para um leitor conectado como porta serial.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Este navegador não acessa portas seriais, então Detectar não está disponível. É preciso Chrome ou Edge e a página do quiosque via HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Detectar leitor</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Única porta permitida</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Taxa de transmissão (baud)</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>TI: permita este leitor para {0} com a política do Edge {1} (ID do fornecedor {2}, ID do produto {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Esta porta não tem IDs USB. O quiosque usa a única porta serial permitida para {0}; a TI pode permiti-la com a política do Edge {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Detectar lista as portas seriais deste computador. Sem isso, o quiosque usa a única porta serial permitida para o seu endereço.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Não foi possível detectar o leitor.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Leitor de cartões não conectado – pergunte à equipe</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Executar como quiosque</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Copiar</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Copiado</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Falha ao copiar. Selecione o comando e copie-o manualmente.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>PC Windows dedicado (recomendado)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>Nas Configurações do Windows, abra Contas › Outros usuários › Configurar um quiosque (Windows Pro, Enterprise ou Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Dê um nome à conta de quiosque, escolha Microsoft Edge e depois "Como sinalização digital ou tela interativa".</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Cole o link do quiosque. O Windows o abre em tela cheia quando a conta de quiosque entra e o reabre se for fechado.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Atalho (qualquer PC Windows)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Para iniciar com o Windows, coloque um atalho com este comando na pasta Inicializar (Win+R e depois shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Em alguns sistemas o navegador se chama chromium-browser. No Raspberry Pi OS, adicione o comando a ~/.config/labwc/autostart para iniciar com a área de trabalho.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Para sair do modo quiosque, pressione Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Em Ajustes, abra Acessibilidade › Acesso Guiado, ative-o e defina um código.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Abra o link do quiosque no Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Clique três vezes no botão superior (o botão de Início em iPads mais antigos) e toque em Iniciar.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Para encerrar, clique três vezes novamente e digite o código. A barra de endereços do Safari continua visível.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>Em Configurações, ative a fixação de app, geralmente em Segurança (o local e o nome variam conforme o dispositivo).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Abra o link do quiosque no Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Abra a Visão geral (deslize para cima e segure), toque no ícone do Chrome no topo da visualização e toque em Fixar.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>A barra de endereços do Chrome continua visível. Para um quiosque em tela cheia, use um app de navegador de quiosque ou o gerenciamento de dispositivos com o link do quiosque.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Leitor de cartões serial: o modo quiosque do Edge esquece as permissões a cada início, então a TI precisa permitir o leitor para {0} com a política do Edge {1} (leitor USB, pelo ID do fornecedor e do produto que Detectar leitor mostra) ou {2} (leitor sem IDs USB).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Leitor de cartões serial: abra esta página de configuração no Chrome no PC do quiosque e use Detectar leitor uma vez. Se o leitor se perder após uma reinicialização, a TI pode permiti-lo para {0} com a política do Chrome {1} ou {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Leitores de cartões seriais precisam do Chrome ou do Edge em um computador. Aqui, use um leitor de cartões que digita como um teclado.</value></data>
 </root>

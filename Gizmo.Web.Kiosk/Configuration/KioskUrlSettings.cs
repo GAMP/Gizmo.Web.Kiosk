@@ -25,6 +25,23 @@ namespace Gizmo.Web.Kiosk.Configuration
     }
 
     /// <summary>
+    /// Serial card reader settings carried in the start url.
+    /// </summary>
+    /// <remarks>
+    /// The port is opened with 8 data bits, 1 stop bit and no parity.
+    /// </remarks>
+    /// <param name="UsbVendorId">USB vendor id of the port, null to use the only allowed port.</param>
+    /// <param name="UsbProductId">USB product id of the port, null to match any product of the vendor.</param>
+    /// <param name="BaudRate">Baud rate.</param>
+    public sealed record KioskSerialSettings(int? UsbVendorId, int? UsbProductId, int BaudRate)
+    {
+        /// <summary>
+        /// Baud rate used when the url names none.
+        /// </summary>
+        public const int DefaultBaudRate = 9600;
+    }
+
+    /// <summary>
     /// Kiosk settings carried in the start url.
     /// </summary>
     /// <remarks>
@@ -35,7 +52,8 @@ namespace Gizmo.Web.Kiosk.Configuration
     /// <param name="Modes">Modes in screen order, one or two.</param>
     /// <param name="LayoutId">Host layout id, set when <see cref="KioskMode.Hosts"/> is one of the modes.</param>
     /// <param name="Key">Kiosk key.</param>
-    public sealed record KioskUrlSettings(int BranchId, IReadOnlyList<KioskMode> Modes, int? LayoutId, string Key)
+    /// <param name="Serial">Serial card reader settings, set when <see cref="KioskMode.Queue"/> is one of the modes and the serial reader is on.</param>
+    public sealed record KioskUrlSettings(int BranchId, IReadOnlyList<KioskMode> Modes, int? LayoutId, string Key, KioskSerialSettings? Serial = null)
     {
         /// <summary>
         /// Branch parameter name.
@@ -53,6 +71,21 @@ namespace Gizmo.Web.Kiosk.Configuration
         public const string LayoutParameter = "layout";
 
         /// <summary>
+        /// Serial card reader switch parameter name, 1 turns the serial reader on.
+        /// </summary>
+        public const string SerialParameter = "serial";
+
+        /// <summary>
+        /// Serial port usb ids parameter name, hex vendor id with an optional hex product id after a colon.
+        /// </summary>
+        public const string UsbParameter = "usb";
+
+        /// <summary>
+        /// Serial port baud rate parameter name.
+        /// </summary>
+        public const string BaudParameter = "baud";
+
+        /// <summary>
         /// Key fragment parameter name.
         /// </summary>
         public const string KeyParameter = "key";
@@ -68,6 +101,7 @@ namespace Gizmo.Web.Kiosk.Configuration
         public static string GetModeName(KioskMode mode) => mode switch
         {
             KioskMode.Hosts => "hosts",
+            KioskMode.Queue => "queue",
             _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, null),
         };
 
@@ -117,7 +151,25 @@ namespace Gizmo.Web.Kiosk.Configuration
                 layoutId = parsedLayoutId;
             }
 
-            settings = new KioskUrlSettings(branchId, modes, layoutId, keyValue.Trim());
+            //serial reader settings belong to the queue mode and are ignored without it
+            KioskSerialSettings? serial = null;
+            if (modes.Contains(KioskMode.Queue) && queryParameters.TryGetValue(SerialParameter, out var serialValue))
+            {
+                if (serialValue == "1")
+                {
+                    queryParameters.TryGetValue(UsbParameter, out var usbValue);
+                    queryParameters.TryGetValue(BaudParameter, out var baudValue);
+
+                    if (!TryParseSerial(usbValue, baudValue, out serial))
+                        return KioskUrlSettingsStatus.Invalid;
+                }
+                else if (serialValue != "0")
+                {
+                    return KioskUrlSettingsStatus.Invalid;
+                }
+            }
+
+            settings = new KioskUrlSettings(branchId, modes, layoutId, keyValue.Trim(), serial);
             return KioskUrlSettingsStatus.Valid;
         }
 
@@ -135,6 +187,21 @@ namespace Gizmo.Web.Kiosk.Configuration
 
             if (LayoutId.HasValue)
                 builder.Append('&').Append(LayoutParameter).Append('=').Append(LayoutId.Value.ToString(CultureInfo.InvariantCulture));
+
+            if (Serial is not null)
+            {
+                builder.Append('&').Append(SerialParameter).Append("=1");
+
+                if (Serial.UsbVendorId.HasValue)
+                {
+                    builder.Append('&').Append(UsbParameter).Append('=').Append(Serial.UsbVendorId.Value.ToString("X4", CultureInfo.InvariantCulture));
+
+                    if (Serial.UsbProductId.HasValue)
+                        builder.Append(':').Append(Serial.UsbProductId.Value.ToString("X4", CultureInfo.InvariantCulture));
+                }
+
+                builder.Append('&').Append(BaudParameter).Append('=').Append(Serial.BaudRate.ToString(CultureInfo.InvariantCulture));
+            }
 
             builder.Append('#').Append(KeyParameter).Append('=').Append(Uri.EscapeDataString(Key));
 
@@ -160,6 +227,47 @@ namespace Gizmo.Web.Kiosk.Configuration
         private static bool TryParseId(string? value, out int id)
         {
             return int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out id) && id > 0;
+        }
+
+        private static bool TryParseSerial(string? usbValue, string? baudValue, out KioskSerialSettings? serial)
+        {
+            serial = null;
+
+            int? vendorId = null;
+            int? productId = null;
+
+            if (usbValue is not null)
+            {
+                var parts = usbValue.Split(':');
+                if (parts.Length > 2 || !TryParseUsbId(parts[0], out var parsedVendorId))
+                    return false;
+
+                vendorId = parsedVendorId;
+
+                if (parts.Length == 2)
+                {
+                    if (!TryParseUsbId(parts[1], out var parsedProductId))
+                        return false;
+
+                    productId = parsedProductId;
+                }
+            }
+
+            var baudRate = KioskSerialSettings.DefaultBaudRate;
+            if (baudValue is not null && (!int.TryParse(baudValue, NumberStyles.None, CultureInfo.InvariantCulture, out baudRate) || baudRate <= 0))
+                return false;
+
+            serial = new KioskSerialSettings(vendorId, productId, baudRate);
+            return true;
+        }
+
+        /// <summary>
+        /// Parses a usb id of one to four hex digits.
+        /// </summary>
+        private static bool TryParseUsbId(string value, out int id)
+        {
+            id = 0;
+            return value.Length is > 0 and <= 4 && int.TryParse(value, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out id);
         }
 
         private static bool TryParseModes(string? value, out List<KioskMode> modes)

@@ -103,6 +103,8 @@ input, textarea {
 }
 
 .kiosk-wizard__panel {
+    /* auto margins centre the panel but keep its top reachable when it is taller than the screen */
+    margin: auto;
     width: 100%;
     max-width: 32rem;
     display: flex;
@@ -160,6 +162,38 @@ input, textarea {
     resize: none;
     font-size: 0.85rem;
     word-break: break-all;
+}
+
+.kiosk-wizard__select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: #0d0f1c;
+    color: #e0e0e0;
+    border: 1px solid #3a5a90;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kiosk-wizard__select:focus {
+    outline: 2px solid rgba(126, 184, 255, 0.6);
+    outline-offset: 1px;
+}
+
+.kiosk-wizard__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.kiosk-wizard__value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #c8dcff;
+    font-variant-numeric: tabular-nums;
 }
 
 .kiosk-wizard__input:focus,
@@ -246,6 +280,104 @@ input, textarea {
 .kiosk-wizard__button:disabled {
     opacity: 0.4;
     cursor: default;
+}
+
+/* ── Kiosk browser guide (wizard last page) ── */
+.kiosk-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #1e2d4a;
+}
+
+.kiosk-guide__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.kiosk-guide__tab {
+    padding: 0.45rem 0.85rem;
+    background: #0f1322;
+    color: #a0b4d8;
+    border: 1px solid #1e2d4a;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kiosk-guide__tab--selected {
+    background: #1e2d4a;
+    border-color: #5b8dee;
+    color: #fff;
+}
+
+.kiosk-guide__tab:focus-visible,
+.kiosk-guide__command .kiosk-wizard__button:focus-visible {
+    outline: 2px solid rgba(126, 184, 255, 0.6);
+    outline-offset: 1px;
+}
+
+.kiosk-guide__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.kiosk-guide__heading {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #c8dcff;
+}
+
+.kiosk-guide__steps {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #a0b4d8;
+}
+
+.kiosk-guide__command {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.kiosk-guide__code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    background: #0d0f1c;
+    color: #e0e0e0;
+    border: 1px solid #1e2d4a;
+    border-radius: 8px;
+    font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    word-break: break-all;
+    user-select: all;
+}
+
+.kiosk-guide__command .kiosk-wizard__button {
+    flex: none;
+    min-width: 5.5rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
+}
+
+.kiosk-guide__warning {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #fbbf24;
 }
 
 /* ── Dashboard ───────────────────────────────────────── */
@@ -523,6 +655,260 @@ input, textarea {
     color: #c8dcff;
     font-variant-numeric: tabular-nums;
 }
+
+/* ── Queue ───────────────────────────────────────────── */
+.queue {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.25rem 0;
+    overflow: hidden;
+}
+
+/* Go now strip */
+.queue-ready {
+    flex: none;
+    max-height: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow: hidden;
+}
+
+.queue-ready__title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4ecb80;
+}
+
+.queue-ready__entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.queue-ready__entry {
+    min-width: 12rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.85rem 1.1rem;
+    background: rgba(42, 138, 90, 0.15);
+    border: 1px solid #2a8a5a;
+    border-radius: 12px;
+}
+
+.queue-ready__name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-ready__host {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #4ecb80;
+    white-space: nowrap;
+}
+
+.queue-ready__time {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #a7e8c4;
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-ready__entry--passed {
+    background: rgba(180, 130, 0, 0.12);
+    border-color: #8a6a10;
+}
+
+.queue-ready__entry--passed .queue-ready__host,
+.queue-ready__entry--passed .queue-ready__time {
+    color: #fbbf24;
+}
+
+/* List */
+.queue-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.queue-list__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.queue-list__pages {
+    flex: none;
+    height: 1.75rem;
+    padding: 0.25rem 0.75rem 0;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #7090c0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Row height must match RowHeightPx in Queue.razor.cs */
+.queue-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 6.5rem 8.5rem 4.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    height: 56px;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 1.15rem;
+}
+
+.queue-row--header {
+    height: auto;
+    padding-bottom: 0.5rem;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7eb8ff;
+}
+
+.queue-row__position {
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-row__name {
+    font-weight: 600;
+    color: #c8dcff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-row__time,
+.queue-row__host {
+    text-align: right;
+    white-space: nowrap;
+    color: #a0b4d8;
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-row--header .queue-row__position,
+.queue-row--header .queue-row__name,
+.queue-row--header .queue-row__time,
+.queue-row--header .queue-row__host {
+    color: inherit;
+    font-weight: inherit;
+}
+
+/* Empty queue */
+.queue-empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.queue-empty__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c8dcff;
+}
+
+.queue-empty__text {
+    font-size: 1.25rem;
+    color: #7eb8ff;
+}
+
+/* Scan instruction */
+.queue-scan {
+    flex: none;
+    padding: 0.85rem 0 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.queue-scan__instruction {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #c8dcff;
+}
+
+.queue-scan__warning {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fbbf24;
+}
+
+.queue-scan__dots {
+    height: 1.6rem;
+    margin-top: 0.35rem;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 1.2rem;
+    letter-spacing: 0.3em;
+    color: #7eb8ff;
+}
+
+/* Scan banner */
+.queue-banner {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(13, 15, 28, 0.65);
+}
+
+.queue-banner__card {
+    width: 100%;
+    max-width: 36rem;
+    padding: 2rem 1.75rem;
+    background: #131726;
+    border: 2px solid #3a5a90;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+    text-align: center;
+}
+
+.queue-banner__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #c8dcff;
+}
+
+.queue-banner__text {
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+    color: #a0b4d8;
+}
+
+.queue-banner--success .queue-banner__card { border-color: #4ecb80; }
+.queue-banner--success .queue-banner__title { color: #4ecb80; }
+.queue-banner--refused .queue-banner__card { border-color: #fbbf24; }
+.queue-banner--refused .queue-banner__title { color: #fbbf24; }
 
 /* ── Blazor framework ────────────────────────────────── */
 #blazor-error-ui {

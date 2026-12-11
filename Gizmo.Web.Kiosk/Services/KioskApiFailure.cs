@@ -42,6 +42,7 @@ namespace Gizmo.Web.Kiosk.Services
             WebApiClientException { HttpStatusCode: HttpStatusCode.Unauthorized } => KioskFailureKind.KeyRejected,
             WebApiClientException { HttpStatusCode: HttpStatusCode.NotFound } => KioskFailureKind.NotConfigured,
             WebApiClientException { HttpStatusCode: HttpStatusCode.TooManyRequests } => KioskFailureKind.RateLimited,
+            KioskConfigurationException => KioskFailureKind.NotConfigured,
             _ => KioskFailureKind.Connection,
         };
     }

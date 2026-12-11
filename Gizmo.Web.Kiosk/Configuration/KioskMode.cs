@@ -12,5 +12,10 @@ namespace Gizmo.Web.Kiosk.Configuration
         /// Host map of one host layout.
         /// </summary>
         Hosts = 0,
+
+        /// <summary>
+        /// Queue of the branch, joined and left by card scan.
+        /// </summary>
+        Queue = 1,
     }
 }

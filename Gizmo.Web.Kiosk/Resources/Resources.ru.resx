@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Экраны</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Выберите один или два. Два экрана показываются рядом в порядке выбора.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Карта компьютеров</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Очередь</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Слой</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>У этого филиала нет слоёв.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Ссылка киоска</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Ссылка этого киоска неполная или больше не действует. Обратитесь к персоналу.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Не работает</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Этому киоску нужна новая ссылка. Обратитесь к персоналу.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Отсканируйте карту, чтобы встать в очередь или выйти из неё</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Проходите</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>ПК {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Очередь пропущена</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Имя</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Ждёт</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Ожидание</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>ПК</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>около {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Очереди нет</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Свободных ПК: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Все ПК заняты – отсканируйте карту, чтобы встать в очередь</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Вы №{0} в очереди</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Примерное ожидание: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Вы вышли из очереди</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Проходите – ПК {0} свободен</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Карта не распознана. Обратитесь к персоналу.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Ваш аккаунт заблокирован до {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Ваш аккаунт заблокирован. Обратитесь к персоналу.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Сейчас нельзя встать в очередь – вне разрешённых часов для вашего возраста.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Вы уже вошли на ПК здесь.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Ваш аккаунт не может использовать ПК здесь. Обратитесь к персоналу.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Не удалось считать карту – попробуйте ещё раз.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Считыватель карт</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Использовать считыватель карт на последовательном порту (COM)</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Считывателям, которые вводят как клавиатура, настройка не нужна. Включайте это только для считывателя, подключённого как последовательный порт.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Этот браузер не имеет доступа к последовательным портам, поэтому поиск недоступен. Нужен Chrome или Edge и страница киоска по HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Найти считыватель</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Единственный разрешённый порт</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Скорость (бод)</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>ИТ: разрешите этот считыватель для {0} политикой Edge {1} (ID производителя {2}, ID продукта {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>У этого порта нет USB ID. Киоск использует единственный последовательный порт, разрешённый для {0}; ИТ может разрешить его политикой Edge {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Поиск показывает последовательные порты этого компьютера. Без него киоск использует единственный последовательный порт, разрешённый для его адреса.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Не удалось найти считыватель.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Считыватель карт не подключён – обратитесь к персоналу</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Запуск в режиме киоска</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Копировать</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Скопировано</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Не удалось скопировать. Выделите команду и скопируйте её вручную.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Отдельный компьютер с Windows (рекомендуется)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>В параметрах Windows откройте Учётные записи › Другие пользователи › Настроить киоск (Windows Pro, Enterprise или Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Задайте имя учётной записи киоска, выберите Microsoft Edge, затем «Как цифровая вывеска или интерактивный дисплей».</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Вставьте ссылку киоска. Windows открывает её на весь экран при входе учётной записи киоска и открывает снова, если её закрыть.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Ярлык (любой компьютер с Windows)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Чтобы запускать вместе с Windows, поместите ярлык с этой командой в папку «Автозагрузка» (Win+R, затем shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>В некоторых системах браузер называется chromium-browser. В Raspberry Pi OS добавьте команду в ~/.config/labwc/autostart, чтобы он запускался вместе с рабочим столом.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Чтобы выйти из режима киоска, нажмите Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>В Настройках откройте Универсальный доступ › Гид-доступ, включите его и задайте код-пароль.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Откройте ссылку киоска в Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Трижды нажмите верхнюю кнопку (кнопку «Домой» на старых iPad) и коснитесь «Начать».</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Чтобы завершить, снова трижды нажмите и введите код-пароль. Адресная строка Safari остаётся видимой.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>В Настройках включите закрепление приложений, обычно в разделе «Безопасность» (место и название зависят от устройства).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Откройте ссылку киоска в Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Откройте обзор (проведите вверх и задержите палец), коснитесь значка Chrome над его миниатюрой и выберите «Закрепить».</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Адресная строка Chrome остаётся видимой. Для полноэкранного киоска используйте браузер для киосков или систему управления устройствами со ссылкой киоска.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Считыватель карт на последовательном порту: режим киоска Edge забывает разрешения при каждом запуске, поэтому ИТ нужно разрешить считыватель для {0} политикой Edge {1} (USB-считыватель, по ID производителя и продукта, которые показывает «Найти считыватель») или {2} (считыватель без USB ID).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Считыватель карт на последовательном порту: откройте эту страницу настройки в Chrome на компьютере киоска и один раз нажмите «Найти считыватель». Если после перезапуска считыватель пропадёт, ИТ может разрешить его для {0} политикой Chrome {1} или {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Считывателям карт на последовательном порту нужен Chrome или Edge на компьютере. Здесь используйте считыватель, который вводит как клавиатура.</value></data>
 </root>

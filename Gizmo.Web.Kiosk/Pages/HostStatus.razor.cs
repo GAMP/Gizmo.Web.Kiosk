@@ -2,39 +2,48 @@ using Gizmo.Web.Api.Models;
 using Gizmo.Web.Kiosk.ViewStates;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 
 namespace Gizmo.Web.Kiosk.Pages
 {
-    public abstract class HostStatusBase : ComponentBase, IDisposable
+    public abstract class HostStatusBase : ComponentBase, IAsyncDisposable
     {
         [Inject] protected HostStatusViewState ViewState { get; set; } = null!;
         [Inject] protected IJSRuntime JS { get; set; } = null!;
         [Inject] protected IStringLocalizer<Gizmo.Web.Kiosk.Resources.Resources> L { get; set; } = null!;
+        [Inject] protected ILogger<HostStatusBase> Logger { get; set; } = null!;
 
         private DotNetObjectReference<HostStatusBase>? _selfRef;
+        private int? _sizeObserverId;
 
         protected const int GapPx = 6;
         protected const int MinCellPx = 60;
         protected const int MaxCellPx = 72;
 
-        protected int _vpWidth = 1280;
-        protected int _vpHeight = 800;
+        // Size of the map's own slot, half of the window when two modes share the screen
+        protected int _slotWidth = 1280;
+        protected int _slotHeight = 800;
+
+        /// <summary>
+        /// Map area, its size sets the cell size.
+        /// </summary>
+        protected ElementReference Dashboard;
 
         protected Dictionary<(int, int), KioskHostStatusModel> HostsByCell { get; private set; } = [];
 
         protected int MaxRow => ViewState.MaxRow;
         protected int MaxCol => ViewState.MaxCol;
-        protected int GridCols => Math.Max(MaxCol + 1, (_vpWidth - GapPx) / Math.Max(CellSize + GapPx, 1));
-        protected int GridRows => Math.Max(MaxRow + 1, (_vpHeight - GapPx) / Math.Max(CellSize + GapPx, 1));
+        protected int GridCols => Math.Max(MaxCol + 1, (_slotWidth - GapPx) / Math.Max(CellSize + GapPx, 1));
+        protected int GridRows => Math.Max(MaxRow + 1, (_slotHeight - GapPx) / Math.Max(CellSize + GapPx, 1));
 
         protected int CellSize
         {
             get
             {
                 if (!ViewState.Hosts.Any()) return 82;
-                var byWidth  = (_vpWidth  - GapPx) / (MaxCol + 1) - GapPx;
-                var byHeight = (_vpHeight - GapPx) / (MaxRow + 1) - GapPx;
+                var byWidth  = (_slotWidth  - GapPx) / (MaxCol + 1) - GapPx;
+                var byHeight = (_slotHeight - GapPx) / (MaxRow + 1) - GapPx;
                 return Math.Clamp(Math.Min(byWidth, byHeight), MinCellPx, MaxCellPx);
             }
         }
@@ -53,22 +62,33 @@ namespace Gizmo.Web.Kiosk.Pages
         {
             if (firstRender)
             {
-                var size = await JS.InvokeAsync<int[]>("eval", "[window.innerWidth, window.innerHeight]");
-                _vpWidth  = size[0];
-                _vpHeight = size[1];
-
                 _selfRef = DotNetObjectReference.Create(this);
-                await JS.InvokeVoidAsync("registerResizeCallback", _selfRef);
 
-                StateHasChanged();
+                try
+                {
+                    // Reports the slot size at once and after every change
+                    _sizeObserverId = await JS.InvokeAsync<int>("observeElementSize", Dashboard, _selfRef, nameof(OnSizeChanged));
+
+                    // Disposed while the observer was being added, DisposeAsync had no id to remove
+                    if (_selfRef is null)
+                    {
+                        await JS.InvokeVoidAsync("unobserveElementSize", _sizeObserverId);
+                        _sizeObserverId = null;
+                    }
+                }
+                catch (JSException ex)
+                {
+                    // Without the size the map keeps the default slot size
+                    Logger.LogWarning(ex, "Failed to observe the host map size.");
+                }
             }
         }
 
         [JSInvokable]
-        public void OnWindowResize(int width, int height)
+        public void OnSizeChanged(int width, int height)
         {
-            _vpWidth  = width;
-            _vpHeight = height;
+            _slotWidth  = width;
+            _slotHeight = height;
             InvokeAsync(StateHasChanged);
         }
 
@@ -136,14 +156,26 @@ namespace Gizmo.Web.Kiosk.Pages
             return FormatTime(session.CreditedTime ?? session.Span);
         }
 
-        public void Dispose()
+        public async ValueTask DisposeAsync()
         {
             ViewState.OnChange -= OnViewStateChanged;
-            if (_selfRef is not null)
+
+            if (_sizeObserverId is int sizeObserverId)
             {
-                JS.InvokeVoidAsync("unregisterResizeCallback");
-                _selfRef.Dispose();
+                try
+                {
+                    await JS.InvokeVoidAsync("unobserveElementSize", sizeObserverId);
+                }
+                catch (JSException ex)
+                {
+                    Logger.LogWarning(ex, "Failed to stop observing the host map size.");
+                }
+
+                _sizeObserverId = null;
             }
+
+            _selfRef?.Dispose();
+            _selfRef = null;
         }
     }
 }

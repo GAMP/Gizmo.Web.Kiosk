@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Pantallas</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Elija una o dos. Dos pantallas se muestran una al lado de la otra en el orden elegido.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Mapa de equipos</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Cola</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Diseño</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Esta sucursal no tiene diseños.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Enlace del quiosco</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Este enlace del quiosco está incompleto o ya no es válido. Consulte al personal.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Fuera de servicio</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Este quiosco necesita un enlace nuevo. Consulte al personal.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Escanee su tarjeta para entrar o salir de la cola</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Pase ahora</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Turno perdido</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Nombre</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Esperado</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Espera est.</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>aprox. {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>No hay cola</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>PC libres: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Todas las PC están ocupadas – escanee para entrar en la cola</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Es el n.º {0} en la cola</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Espera estimada: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Salió de la cola</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Pase ahora – la PC {0} está libre</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Tarjeta no reconocida. Consulte al personal.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Su cuenta está suspendida hasta {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Su cuenta está suspendida. Consulte al personal.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>No puede entrar ahora – fuera del horario para su edad.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Ya tiene una sesión iniciada en una PC aquí.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Su cuenta no puede usar las PC de aquí. Consulte al personal.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>El escaneo falló – inténtelo de nuevo.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Lector de tarjetas</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Usar un lector de tarjetas serie (puerto COM)</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Los lectores que escriben como un teclado no necesitan configuración. Active esto solo para un lector que se conecta como puerto serie.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Este navegador no puede acceder a puertos serie, así que Detectar no está disponible. Requiere Chrome o Edge y la página del quiosco por HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Detectar lector</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Único puerto permitido</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Velocidad (baudios)</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>TI: permita este lector para {0} con la directiva de Edge {1} (ID de proveedor {2}, ID de producto {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Este puerto no tiene ID USB. El quiosco usa el único puerto serie permitido para {0}; TI puede permitirlo con la directiva de Edge {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Detectar muestra los puertos serie de este equipo. Sin ello, el quiosco usa el único puerto serie permitido para su dirección.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>No se pudo detectar el lector.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Lector de tarjetas no conectado – consulte al personal</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Ejecutar como quiosco</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Copiar</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Copiado</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>No se pudo copiar. Seleccione el comando y cópielo a mano.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>PC con Windows dedicado (recomendado)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>En Configuración de Windows abra Cuentas › Otros usuarios › Configurar un quiosco (Windows Pro, Enterprise o Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Asigne un nombre a la cuenta de quiosco, elija Microsoft Edge y luego «Como señal digital o pantalla interactiva».</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Pegue el enlace del quiosco. Windows lo abre en pantalla completa cuando la cuenta de quiosco inicia sesión y lo vuelve a abrir si se cierra.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Acceso directo (cualquier PC con Windows)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Para que se inicie con Windows, coloque un acceso directo con este comando en la carpeta Inicio (Win+R y luego shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>En algunos sistemas el navegador se llama chromium-browser. En Raspberry Pi OS, agregue el comando a ~/.config/labwc/autostart para que se inicie con el escritorio.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Para salir del modo quiosco, pulse Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>En Ajustes abra Accesibilidad › Acceso guiado, actívelo y defina un código.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Abra el enlace del quiosco en Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Pulse tres veces el botón superior (el botón de inicio en los iPad antiguos) y toque Iniciar.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Para terminar, pulse tres veces de nuevo e introduzca el código. La barra de direcciones de Safari sigue visible.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>En Ajustes active Fijar aplicaciones, normalmente en Seguridad (la ubicación y el nombre varían según el dispositivo).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Abra el enlace del quiosco en Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Abra Recientes (deslice hacia arriba y mantenga), toque el icono de Chrome en la parte superior de su vista previa y toque Fijar.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>La barra de direcciones de Chrome sigue visible. Para un quiosco a pantalla completa use una app de navegador de quiosco o su gestión de dispositivos con el enlace del quiosco.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Lector de tarjetas serie: el modo quiosco de Edge olvida los permisos en cada inicio, así que TI debe permitir el lector para {0} con la directiva de Edge {1} (lector USB, por el ID de proveedor y de producto que muestra Detectar lector) o {2} (lector sin ID USB).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Lector de tarjetas serie: abra esta página de configuración en Chrome en el PC del quiosco y use Detectar lector una vez. Si el lector se pierde tras un reinicio, TI puede permitirlo para {0} con la directiva de Chrome {1} o {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Los lectores de tarjetas serie necesitan Chrome o Edge en un equipo. Aquí use un lector de tarjetas que escriba como un teclado.</value></data>
 </root>

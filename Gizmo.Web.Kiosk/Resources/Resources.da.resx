@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Skærme</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Vælg en eller to. To skærme vises side om side i den valgte rækkefølge.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Værtskort</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Kø</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Denne gren har ingen layouts.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Kiosklink</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Dette kiosklink er ufuldstændigt eller ikke længere gyldigt. Spørg personalet.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Ude af drift</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Denne kiosk skal have et nyt link. Spørg personalet.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Scan dit kort for at stille dig i eller forlade køen</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Gå nu</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Din tur er gået</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Navn</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Ventet</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Forv. ventetid</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>ca. {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Ingen kø</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Ledige PC'er: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Alle PC'er er optaget – scan for at stille dig i kø</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Du er nr. {0} i køen</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Forventet ventetid: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Du har forladt køen</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Gå nu – PC {0} er ledig</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Kortet blev ikke genkendt. Spørg personalet.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Din konto er spærret indtil {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Din konto er spærret. Spørg personalet.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Du kan ikke stille dig i kø nu – uden for spilletiden for din alder.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Du er allerede logget ind på en PC her.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Din konto kan ikke bruge PC'erne her. Spørg personalet.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Scanningen mislykkedes – prøv igen.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Kortlæser</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Brug en seriel kortlæser (COM-port)</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Kortlæsere, der skriver som et tastatur, kræver ingen opsætning. Slå kun dette til for en læser, der tilsluttes som seriel port.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Denne browser har ikke adgang til serielle porte, så Find er ikke tilgængelig. Det kræver Chrome eller Edge og kiosksiden via HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Find læser</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Eneste tilladte port</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Baudrate</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>IT: tillad denne læser for {0} med Edge-politikken {1} (leverandør-id {2}, produkt-id {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Denne port har ingen USB-id'er. Kiosken bruger den eneste serielle port, der er tilladt for {0}; IT kan tillade den med Edge-politikken {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Find viser denne computers serielle porte. Uden den bruger kiosken den eneste serielle port, der er tilladt for dens adresse.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Læseren kunne ikke findes.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Kortlæseren er ikke tilsluttet – spørg personalet</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Kør som kiosk</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Kopiér</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Kopieret</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Kopiering mislykkedes. Markér kommandoen, og kopiér den manuelt.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Dedikeret Windows-pc (anbefales)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>Åbn Konti › Andre brugere › Konfigurer en kiosk i Windows Indstillinger (Windows Pro, Enterprise eller Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Giv kioskkontoen et navn, vælg Microsoft Edge og derefter "Som et digitalt skilt eller en interaktiv skærm".</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Indsæt kiosklinket. Windows åbner det i fuld skærm, når kioskkontoen logger på, og åbner det igen, hvis det lukkes.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Genvej (enhver Windows-pc)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Hvis det skal starte med Windows, skal du lægge en genvej med denne kommando i mappen Start (Win+R og derefter shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>På nogle systemer hedder browseren chromium-browser. På Raspberry Pi OS skal du tilføje kommandoen til ~/.config/labwc/autostart, så den starter med skrivebordet.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Tryk på Alt+F4 for at forlade kioskmodus.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Åbn Indstillinger › Tilgængelighed › Guidet adgang, slå det til, og angiv en adgangskode.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Åbn kiosklinket i Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Tryk tre gange på topknappen (hjemknappen på ældre iPads), og tryk på Start.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Tryk tre gange igen, og indtast adgangskoden for at afslutte. Safaris adresselinje forbliver synlig.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>Slå appfastgørelse til i Indstillinger, som regel under Sikkerhed (placering og navn varierer efter enhed).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Åbn kiosklinket i Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Åbn Oversigt (stryg op, og hold), tryk på Chrome-ikonet øverst i dens eksempel, og tryk på Fastgør.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Chromes adresselinje forbliver synlig. Til en kiosk i fuld skærm skal du bruge en kioskbrowser-app eller din enhedsadministration med kiosklinket.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Seriel kortlæser: Edges kioskmodus glemmer tilladelser ved hver start, så IT skal tillade læseren for {0} med Edge-politikken {1} (USB-læser, med det leverandør- og produkt-id, som Find læser viser) eller {2} (læser uden USB-id'er).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Seriel kortlæser: Åbn denne opsætningsside i Chrome på kiosk-pc'en, og brug Find læser én gang. Hvis læseren forsvinder efter en genstart, kan IT tillade den for {0} med Chrome-politikken {1} eller {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Serielle kortlæsere kræver Chrome eller Edge på en computer. Brug her en kortlæser, der skriver som et tastatur.</value></data>
 </root>

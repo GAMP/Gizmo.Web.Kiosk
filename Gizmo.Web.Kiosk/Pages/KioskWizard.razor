@@ -121,7 +121,72 @@
                         <button type="button"
                                 class="kiosk-wizard__button kiosk-wizard__button--primary"
                                 disabled="@(ViewState.LayoutId is null)"
-                                @onclick="Service.SubmitLayout">
+                                @onclick="Service.SubmitLayoutAsync">
+                            @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
+                        </button>
+                    </div>
+                </div>
+                break;
+
+            case KioskWizardStep.Queue:
+                <div class="kiosk-wizard__step">
+                    <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_READER_LABEL)]</div>
+                    <label class="kiosk-wizard__option">
+                        <input type="checkbox"
+                               checked="@ViewState.UseSerial"
+                               @onchange="OnUseSerialChange" />
+                        <span>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_USE)]</span>
+                    </label>
+                    <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_HINT)]</div>
+
+                    @if (ViewState.UseSerial)
+                    {
+                        @if (ViewState.IsSerialSupported != true)
+                        {
+                            <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_UNSUPPORTED)]</div>
+                        }
+
+                        <div class="kiosk-wizard__row">
+                            <button type="button"
+                                    class="kiosk-wizard__button"
+                                    disabled="@(ViewState.IsBusy || ViewState.IsSerialSupported != true)"
+                                    @onclick="Service.DetectSerialPortAsync">
+                                @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_DETECT)]
+                            </button>
+                            <span class="kiosk-wizard__value">@FormatSerialPort()</span>
+                        </div>
+
+                        @if (ViewState.SerialUsbVendorId is int vendorId)
+                        {
+                            <div class="kiosk-wizard__hint">@FormatUsbPolicyHint(vendorId, ViewState.SerialUsbProductId)</div>
+                        }
+                        else if (ViewState.IsSerialPortWithoutUsbIds)
+                        {
+                            <div class="kiosk-wizard__hint">@(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_POLICY_ALL), KioskOrigin, SerialAllPortsPolicy])</div>
+                        }
+                        else
+                        {
+                            <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_NO_DETECT)]</div>
+                        }
+
+                        <label class="kiosk-wizard__label" for="kiosk-wizard-baud">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_SERIAL_BAUD)]</label>
+                        <select id="kiosk-wizard-baud"
+                                class="kiosk-wizard__select"
+                                value="@ViewState.SerialBaudRate"
+                                @onchange="OnBaudRateChange">
+                            @foreach (var baudRate in BaudRates)
+                            {
+                                <option value="@baudRate">@baudRate</option>
+                            }
+                        </select>
+                    }
+
+                    @RenderError()
+                    <div class="kiosk-wizard__actions">
+                        @RenderBackButton()
+                        <button type="button"
+                                class="kiosk-wizard__button kiosk-wizard__button--primary"
+                                @onclick="Service.SubmitQueue">
                             @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_NEXT)]
                         </button>
                     </div>
@@ -149,6 +214,7 @@
                             @L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_COPY)]
                         </button>
                     </div>
+                    <KioskBrowserGuide Url="@(ViewState.Url ?? string.Empty)" Origin="@KioskOrigin" IsSerial="@IsSerialInUrl" />
                 </div>
                 break;
         }

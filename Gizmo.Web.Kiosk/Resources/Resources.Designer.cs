@@ -216,6 +216,10 @@ namespace Gizmo.Web.Kiosk.Resources {
             get { return ResourceManager.GetString("MODE_HOSTS", resourceCulture); }
         }
 
+        public static string MODE_QUEUE {
+            get { return ResourceManager.GetString("MODE_QUEUE", resourceCulture); }
+        }
+
         public static string WIZARD_LAYOUT_LABEL {
             get { return ResourceManager.GetString("WIZARD_LAYOUT_LABEL", resourceCulture); }
         }
@@ -274,6 +278,246 @@ namespace Gizmo.Web.Kiosk.Resources {
 
         public static string OUT_OF_SERVICE_TEXT {
             get { return ResourceManager.GetString("OUT_OF_SERVICE_TEXT", resourceCulture); }
+        }
+
+        public static string QUEUE_SCAN_INSTRUCTION {
+            get { return ResourceManager.GetString("QUEUE_SCAN_INSTRUCTION", resourceCulture); }
+        }
+
+        public static string QUEUE_GO_NOW {
+            get { return ResourceManager.GetString("QUEUE_GO_NOW", resourceCulture); }
+        }
+
+        public static string QUEUE_PC {
+            get { return ResourceManager.GetString("QUEUE_PC", resourceCulture); }
+        }
+
+        public static string QUEUE_TURN_PASSED {
+            get { return ResourceManager.GetString("QUEUE_TURN_PASSED", resourceCulture); }
+        }
+
+        public static string QUEUE_COLUMN_NAME {
+            get { return ResourceManager.GetString("QUEUE_COLUMN_NAME", resourceCulture); }
+        }
+
+        public static string QUEUE_COLUMN_WAITED {
+            get { return ResourceManager.GetString("QUEUE_COLUMN_WAITED", resourceCulture); }
+        }
+
+        public static string QUEUE_COLUMN_ESTIMATE {
+            get { return ResourceManager.GetString("QUEUE_COLUMN_ESTIMATE", resourceCulture); }
+        }
+
+        public static string QUEUE_COLUMN_PC {
+            get { return ResourceManager.GetString("QUEUE_COLUMN_PC", resourceCulture); }
+        }
+
+        public static string QUEUE_ESTIMATE {
+            get { return ResourceManager.GetString("QUEUE_ESTIMATE", resourceCulture); }
+        }
+
+        public static string QUEUE_EMPTY_TITLE {
+            get { return ResourceManager.GetString("QUEUE_EMPTY_TITLE", resourceCulture); }
+        }
+
+        public static string QUEUE_FREE_PCS {
+            get { return ResourceManager.GetString("QUEUE_FREE_PCS", resourceCulture); }
+        }
+
+        public static string QUEUE_ALL_BUSY {
+            get { return ResourceManager.GetString("QUEUE_ALL_BUSY", resourceCulture); }
+        }
+
+        public static string SCAN_JOINED {
+            get { return ResourceManager.GetString("SCAN_JOINED", resourceCulture); }
+        }
+
+        public static string SCAN_ESTIMATE {
+            get { return ResourceManager.GetString("SCAN_ESTIMATE", resourceCulture); }
+        }
+
+        public static string SCAN_LEFT {
+            get { return ResourceManager.GetString("SCAN_LEFT", resourceCulture); }
+        }
+
+        public static string SCAN_GO_NOW {
+            get { return ResourceManager.GetString("SCAN_GO_NOW", resourceCulture); }
+        }
+
+        public static string SCAN_UNKNOWN_CARD {
+            get { return ResourceManager.GetString("SCAN_UNKNOWN_CARD", resourceCulture); }
+        }
+
+        public static string SCAN_BANNED {
+            get { return ResourceManager.GetString("SCAN_BANNED", resourceCulture); }
+        }
+
+        public static string SCAN_BANNED_NO_END {
+            get { return ResourceManager.GetString("SCAN_BANNED_NO_END", resourceCulture); }
+        }
+
+        public static string SCAN_AGE_RESTRICTED {
+            get { return ResourceManager.GetString("SCAN_AGE_RESTRICTED", resourceCulture); }
+        }
+
+        public static string SCAN_ALREADY_LOGGED_IN {
+            get { return ResourceManager.GetString("SCAN_ALREADY_LOGGED_IN", resourceCulture); }
+        }
+
+        public static string SCAN_NOT_ALLOWED {
+            get { return ResourceManager.GetString("SCAN_NOT_ALLOWED", resourceCulture); }
+        }
+
+        public static string SCAN_FAILED {
+            get { return ResourceManager.GetString("SCAN_FAILED", resourceCulture); }
+        }
+
+        public static string WIZARD_READER_LABEL {
+            get { return ResourceManager.GetString("WIZARD_READER_LABEL", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_USE {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_USE", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_HINT {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_HINT", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_UNSUPPORTED {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_UNSUPPORTED", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_DETECT {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_DETECT", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_ANY_PORT {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_ANY_PORT", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_BAUD {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_BAUD", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_POLICY_USB {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_POLICY_USB", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_POLICY_ALL {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_POLICY_ALL", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_NO_DETECT {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_NO_DETECT", resourceCulture); }
+        }
+
+        public static string WIZARD_SERIAL_DETECT_FAILED {
+            get { return ResourceManager.GetString("WIZARD_SERIAL_DETECT_FAILED", resourceCulture); }
+        }
+
+        public static string CARD_READER_NOT_CONNECTED {
+            get { return ResourceManager.GetString("CARD_READER_NOT_CONNECTED", resourceCulture); }
+        }
+
+        public static string GUIDE_TITLE {
+            get { return ResourceManager.GetString("GUIDE_TITLE", resourceCulture); }
+        }
+
+        public static string GUIDE_COPY {
+            get { return ResourceManager.GetString("GUIDE_COPY", resourceCulture); }
+        }
+
+        public static string GUIDE_COPIED {
+            get { return ResourceManager.GetString("GUIDE_COPIED", resourceCulture); }
+        }
+
+        public static string GUIDE_COPY_FAILED {
+            get { return ResourceManager.GetString("GUIDE_COPY_FAILED", resourceCulture); }
+        }
+
+        public static string GUIDE_EDGE_KIOSK_TITLE {
+            get { return ResourceManager.GetString("GUIDE_EDGE_KIOSK_TITLE", resourceCulture); }
+        }
+
+        public static string GUIDE_EDGE_KIOSK_STEP_1 {
+            get { return ResourceManager.GetString("GUIDE_EDGE_KIOSK_STEP_1", resourceCulture); }
+        }
+
+        public static string GUIDE_EDGE_KIOSK_STEP_2 {
+            get { return ResourceManager.GetString("GUIDE_EDGE_KIOSK_STEP_2", resourceCulture); }
+        }
+
+        public static string GUIDE_EDGE_KIOSK_STEP_3 {
+            get { return ResourceManager.GetString("GUIDE_EDGE_KIOSK_STEP_3", resourceCulture); }
+        }
+
+        public static string GUIDE_SHORTCUT_TITLE {
+            get { return ResourceManager.GetString("GUIDE_SHORTCUT_TITLE", resourceCulture); }
+        }
+
+        public static string GUIDE_WINDOWS_TITLE {
+            get { return ResourceManager.GetString("GUIDE_WINDOWS_TITLE", resourceCulture); }
+        }
+
+        public static string GUIDE_LINUX_TITLE {
+            get { return ResourceManager.GetString("GUIDE_LINUX_TITLE", resourceCulture); }
+        }
+
+        public static string GUIDE_STARTUP_WINDOWS {
+            get { return ResourceManager.GetString("GUIDE_STARTUP_WINDOWS", resourceCulture); }
+        }
+
+        public static string GUIDE_CHROMIUM_HINT {
+            get { return ResourceManager.GetString("GUIDE_CHROMIUM_HINT", resourceCulture); }
+        }
+
+        public static string GUIDE_EXIT {
+            get { return ResourceManager.GetString("GUIDE_EXIT", resourceCulture); }
+        }
+
+        public static string GUIDE_IPAD_STEP_1 {
+            get { return ResourceManager.GetString("GUIDE_IPAD_STEP_1", resourceCulture); }
+        }
+
+        public static string GUIDE_IPAD_STEP_2 {
+            get { return ResourceManager.GetString("GUIDE_IPAD_STEP_2", resourceCulture); }
+        }
+
+        public static string GUIDE_IPAD_STEP_3 {
+            get { return ResourceManager.GetString("GUIDE_IPAD_STEP_3", resourceCulture); }
+        }
+
+        public static string GUIDE_IPAD_HINT {
+            get { return ResourceManager.GetString("GUIDE_IPAD_HINT", resourceCulture); }
+        }
+
+        public static string GUIDE_ANDROID_STEP_1 {
+            get { return ResourceManager.GetString("GUIDE_ANDROID_STEP_1", resourceCulture); }
+        }
+
+        public static string GUIDE_ANDROID_STEP_2 {
+            get { return ResourceManager.GetString("GUIDE_ANDROID_STEP_2", resourceCulture); }
+        }
+
+        public static string GUIDE_ANDROID_STEP_3 {
+            get { return ResourceManager.GetString("GUIDE_ANDROID_STEP_3", resourceCulture); }
+        }
+
+        public static string GUIDE_ANDROID_HINT {
+            get { return ResourceManager.GetString("GUIDE_ANDROID_HINT", resourceCulture); }
+        }
+
+        public static string GUIDE_SERIAL_EDGE {
+            get { return ResourceManager.GetString("GUIDE_SERIAL_EDGE", resourceCulture); }
+        }
+
+        public static string GUIDE_SERIAL_CHROME {
+            get { return ResourceManager.GetString("GUIDE_SERIAL_CHROME", resourceCulture); }
+        }
+
+        public static string GUIDE_SERIAL_KEYBOARD_ONLY {
+            get { return ResourceManager.GetString("GUIDE_SERIAL_KEYBOARD_ONLY", resourceCulture); }
         }
     }
 }

@@ -34,6 +34,7 @@
   <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Οθόνες</value></data>
   <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Επιλέξτε μία ή δύο. Δύο οθόνες εμφανίζονται δίπλα-δίπλα με τη σειρά επιλογής.</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Χάρτης σταθμών</value></data>
+  <data name="MODE_QUEUE" xml:space="preserve"><value>Ουρά</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Διάταξη</value></data>
   <data name="WIZARD_NO_LAYOUTS" xml:space="preserve"><value>Αυτό το υποκατάστημα δεν έχει διατάξεις.</value></data>
   <data name="WIZARD_URL_LABEL" xml:space="preserve"><value>Σύνδεσμος κιόσκι</value></data>
@@ -49,4 +50,65 @@
   <data name="NOT_CONFIGURED_TEXT" xml:space="preserve"><value>Αυτός ο σύνδεσμος κιόσκι είναι ελλιπής ή δεν ισχύει πλέον. Ρωτήστε το προσωπικό.</value></data>
   <data name="OUT_OF_SERVICE_TITLE" xml:space="preserve"><value>Εκτός λειτουργίας</value></data>
   <data name="OUT_OF_SERVICE_TEXT" xml:space="preserve"><value>Αυτό το κιόσκι χρειάζεται νέο σύνδεσμο. Ρωτήστε το προσωπικό.</value></data>
+
+  <data name="QUEUE_SCAN_INSTRUCTION" xml:space="preserve"><value>Σαρώστε την κάρτα σας για να μπείτε ή να βγείτε από την ουρά</value></data>
+  <data name="QUEUE_GO_NOW" xml:space="preserve"><value>Πηγαίνετε τώρα</value></data>
+  <data name="QUEUE_PC" xml:space="preserve"><value>PC {0}</value></data>
+  <data name="QUEUE_TURN_PASSED" xml:space="preserve"><value>Η σειρά σας πέρασε</value></data>
+  <data name="QUEUE_COLUMN_NAME" xml:space="preserve"><value>Όνομα</value></data>
+  <data name="QUEUE_COLUMN_WAITED" xml:space="preserve"><value>Αναμονή</value></data>
+  <data name="QUEUE_COLUMN_ESTIMATE" xml:space="preserve"><value>Εκτ. αναμονή</value></data>
+  <data name="QUEUE_COLUMN_PC" xml:space="preserve"><value>PC</value></data>
+  <data name="QUEUE_ESTIMATE" xml:space="preserve"><value>περίπου {0}</value></data>
+  <data name="QUEUE_EMPTY_TITLE" xml:space="preserve"><value>Δεν υπάρχει ουρά</value></data>
+  <data name="QUEUE_FREE_PCS" xml:space="preserve"><value>Ελεύθεροι υπολογιστές: {0}</value></data>
+  <data name="QUEUE_ALL_BUSY" xml:space="preserve"><value>Όλοι οι υπολογιστές είναι κατειλημμένοι – σαρώστε για να μπείτε στην ουρά</value></data>
+  <data name="SCAN_JOINED" xml:space="preserve"><value>Είστε #{0} στην ουρά</value></data>
+  <data name="SCAN_ESTIMATE" xml:space="preserve"><value>Εκτιμώμενη αναμονή: {0}</value></data>
+  <data name="SCAN_LEFT" xml:space="preserve"><value>Βγήκατε από την ουρά</value></data>
+  <data name="SCAN_GO_NOW" xml:space="preserve"><value>Πηγαίνετε τώρα – το PC {0} είναι ελεύθερο</value></data>
+  <data name="SCAN_UNKNOWN_CARD" xml:space="preserve"><value>Η κάρτα δεν αναγνωρίστηκε. Ρωτήστε το προσωπικό.</value></data>
+  <data name="SCAN_BANNED" xml:space="preserve"><value>Ο λογαριασμός σας είναι σε αναστολή έως {0}.</value></data>
+  <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Ο λογαριασμός σας είναι σε αναστολή. Ρωτήστε το προσωπικό.</value></data>
+  <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Δεν μπορείτε να μπείτε τώρα – εκτός των ωρών για την ηλικία σας.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Είστε ήδη συνδεδεμένοι σε υπολογιστή εδώ.</value></data>
+  <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Ο λογαριασμός σας δεν μπορεί να χρησιμοποιήσει τους υπολογιστές εδώ. Ρωτήστε το προσωπικό.</value></data>
+  <data name="SCAN_FAILED" xml:space="preserve"><value>Η σάρωση απέτυχε – δοκιμάστε ξανά.</value></data>
+  <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Αναγνώστης καρτών</value></data>
+  <data name="WIZARD_SERIAL_USE" xml:space="preserve"><value>Χρήση σειριακού αναγνώστη καρτών (θύρα COM)</value></data>
+  <data name="WIZARD_SERIAL_HINT" xml:space="preserve"><value>Οι αναγνώστες που πληκτρολογούν σαν πληκτρολόγιο δεν χρειάζονται ρύθμιση. Ενεργοποιήστε το μόνο για αναγνώστη που συνδέεται ως σειριακή θύρα.</value></data>
+  <data name="WIZARD_SERIAL_UNSUPPORTED" xml:space="preserve"><value>Αυτό το πρόγραμμα περιήγησης δεν έχει πρόσβαση σε σειριακές θύρες, οπότε η Ανίχνευση δεν είναι διαθέσιμη. Χρειάζεται Chrome ή Edge και τη σελίδα του κιόσκι μέσω HTTPS.</value></data>
+  <data name="WIZARD_SERIAL_DETECT" xml:space="preserve"><value>Ανίχνευση αναγνώστη</value></data>
+  <data name="WIZARD_SERIAL_ANY_PORT" xml:space="preserve"><value>Μόνη επιτρεπόμενη θύρα</value></data>
+  <data name="WIZARD_SERIAL_BAUD" xml:space="preserve"><value>Ρυθμός baud</value></data>
+  <data name="WIZARD_SERIAL_POLICY_USB" xml:space="preserve"><value>IT: επιτρέψτε αυτόν τον αναγνώστη για το {0} με την πολιτική Edge {1} (αναγνωριστικό προμηθευτή {2}, αναγνωριστικό προϊόντος {3}).</value></data>
+  <data name="WIZARD_SERIAL_POLICY_ALL" xml:space="preserve"><value>Αυτή η θύρα δεν έχει αναγνωριστικά USB. Το κιόσκι χρησιμοποιεί τη μόνη σειριακή θύρα που επιτρέπεται για το {0}· το IT μπορεί να την επιτρέψει με την πολιτική Edge {1}.</value></data>
+  <data name="WIZARD_SERIAL_NO_DETECT" xml:space="preserve"><value>Η Ανίχνευση εμφανίζει τις σειριακές θύρες αυτού του υπολογιστή. Χωρίς αυτήν, το κιόσκι χρησιμοποιεί τη μόνη σειριακή θύρα που επιτρέπεται για τη διεύθυνσή του.</value></data>
+  <data name="WIZARD_SERIAL_DETECT_FAILED" xml:space="preserve"><value>Δεν ήταν δυνατή η ανίχνευση του αναγνώστη.</value></data>
+  <data name="CARD_READER_NOT_CONNECTED" xml:space="preserve"><value>Ο αναγνώστης καρτών δεν είναι συνδεδεμένος – ρωτήστε το προσωπικό</value></data>
+  <data name="GUIDE_TITLE" xml:space="preserve"><value>Εκτέλεση ως κιόσκι</value></data>
+  <data name="GUIDE_COPY" xml:space="preserve"><value>Αντιγραφή</value></data>
+  <data name="GUIDE_COPIED" xml:space="preserve"><value>Αντιγράφηκε</value></data>
+  <data name="GUIDE_COPY_FAILED" xml:space="preserve"><value>Η αντιγραφή απέτυχε. Επιλέξτε την εντολή και αντιγράψτε την χειροκίνητα.</value></data>
+  <data name="GUIDE_EDGE_KIOSK_TITLE" xml:space="preserve"><value>Αποκλειστικός υπολογιστής Windows (συνιστάται)</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_1" xml:space="preserve"><value>Στις Ρυθμίσεις των Windows ανοίξτε Λογαριασμοί › Άλλοι χρήστες › Ρύθμιση κιόσκι (Windows Pro, Enterprise ή Education).</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_2" xml:space="preserve"><value>Δώστε όνομα στον λογαριασμό κιόσκι, επιλέξτε Microsoft Edge και μετά «Ως ψηφιακή πινακίδα ή διαδραστική οθόνη».</value></data>
+  <data name="GUIDE_EDGE_KIOSK_STEP_3" xml:space="preserve"><value>Επικολλήστε τον σύνδεσμο κιόσκι. Τα Windows τον ανοίγουν σε πλήρη οθόνη όταν συνδέεται ο λογαριασμός κιόσκι και τον ανοίγουν ξανά αν κλείσει.</value></data>
+  <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Συντόμευση (οποιοσδήποτε υπολογιστής Windows)</value></data>
+  <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
+  <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Για να ξεκινά με τα Windows, βάλτε μια συντόμευση με αυτή την εντολή στον φάκελο Εκκίνηση (Win+R και μετά shell:startup).</value></data>
+  <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Σε ορισμένα συστήματα το πρόγραμμα περιήγησης ονομάζεται chromium-browser. Στο Raspberry Pi OS προσθέστε την εντολή στο ~/.config/labwc/autostart για να ξεκινά με την επιφάνεια εργασίας.</value></data>
+  <data name="GUIDE_EXIT" xml:space="preserve"><value>Για έξοδο από τη λειτουργία κιόσκι, πατήστε Alt+F4.</value></data>
+  <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Στις Ρυθμίσεις ανοίξτε Προσβασιμότητα › Καθοδηγούμενη πρόσβαση, ενεργοποιήστε την και ορίστε κωδικό.</value></data>
+  <data name="GUIDE_IPAD_STEP_2" xml:space="preserve"><value>Ανοίξτε τον σύνδεσμο κιόσκι στο Safari.</value></data>
+  <data name="GUIDE_IPAD_STEP_3" xml:space="preserve"><value>Πατήστε τρεις φορές το επάνω κουμπί (το κουμπί Αφετηρίας σε παλαιότερα iPad) και πατήστε Έναρξη.</value></data>
+  <data name="GUIDE_IPAD_HINT" xml:space="preserve"><value>Για τερματισμό, πατήστε ξανά τρεις φορές και εισαγάγετε τον κωδικό. Η γραμμή διευθύνσεων του Safari παραμένει ορατή.</value></data>
+  <data name="GUIDE_ANDROID_STEP_1" xml:space="preserve"><value>Στις Ρυθμίσεις ενεργοποιήστε το καρφίτσωμα εφαρμογών, συνήθως στην Ασφάλεια (η θέση και το όνομα διαφέρουν ανά συσκευή).</value></data>
+  <data name="GUIDE_ANDROID_STEP_2" xml:space="preserve"><value>Ανοίξτε τον σύνδεσμο κιόσκι στο Chrome.</value></data>
+  <data name="GUIDE_ANDROID_STEP_3" xml:space="preserve"><value>Ανοίξτε την Επισκόπηση (σύρετε προς τα επάνω και κρατήστε), πατήστε το εικονίδιο του Chrome στο επάνω μέρος της προεπισκόπησής του και πατήστε Καρφίτσωμα.</value></data>
+  <data name="GUIDE_ANDROID_HINT" xml:space="preserve"><value>Η γραμμή διευθύνσεων του Chrome παραμένει ορατή. Για κιόσκι πλήρους οθόνης χρησιμοποιήστε μια εφαρμογή περιήγησης για κιόσκι ή τη διαχείριση συσκευών σας με τον σύνδεσμο κιόσκι.</value></data>
+  <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Σειριακός αναγνώστης καρτών: η λειτουργία κιόσκι του Edge ξεχνά τις άδειες σε κάθε εκκίνηση, οπότε το IT πρέπει να επιτρέψει τον αναγνώστη για το {0} με την πολιτική Edge {1} (αναγνώστης USB, με τα αναγνωριστικά προμηθευτή και προϊόντος που δείχνει η Ανίχνευση αναγνώστη) ή {2} (αναγνώστης χωρίς αναγνωριστικά USB).</value></data>
+  <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Σειριακός αναγνώστης καρτών: ανοίξτε αυτή τη σελίδα ρύθμισης στο Chrome στον υπολογιστή του κιόσκι και χρησιμοποιήστε μία φορά την Ανίχνευση αναγνώστη. Αν ο αναγνώστης χαθεί μετά από επανεκκίνηση, το IT μπορεί να τον επιτρέψει για το {0} με την πολιτική Chrome {1} ή {2}.</value></data>
+  <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Οι σειριακοί αναγνώστες καρτών χρειάζονται Chrome ή Edge σε υπολογιστή. Εδώ χρησιμοποιήστε αναγνώστη καρτών που πληκτρολογεί σαν πληκτρολόγιο.</value></data>
 </root>
