@@ -75,7 +75,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Your account is suspended until {0}.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Your account is suspended. Please ask staff.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>You can't join now – outside the playing hours for your age.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>You're already logged in at a PC here.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>You're already logged in at a PC.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Your account can't use the PCs here. Please ask staff.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>Scan failed – please try again.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Card reader</value></data>

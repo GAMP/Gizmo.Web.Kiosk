@@ -41,7 +41,7 @@ namespace Gizmo.Web.Kiosk.ViewStates
         AgeRestricted = 5,
 
         /// <summary>
-        /// The member is logged in on a host of the branch.
+        /// The member is logged in on a host at any location.
         /// </summary>
         AlreadyLoggedIn = 6,
 

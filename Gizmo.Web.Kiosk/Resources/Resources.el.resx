@@ -71,7 +71,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Ο λογαριασμός σας είναι σε αναστολή έως {0}.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Ο λογαριασμός σας είναι σε αναστολή. Ρωτήστε το προσωπικό.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Δεν μπορείτε να μπείτε τώρα – εκτός των ωρών για την ηλικία σας.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Είστε ήδη συνδεδεμένοι σε υπολογιστή εδώ.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Είστε ήδη συνδεδεμένοι σε υπολογιστή.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Ο λογαριασμός σας δεν μπορεί να χρησιμοποιήσει τους υπολογιστές εδώ. Ρωτήστε το προσωπικό.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>Η σάρωση απέτυχε – δοκιμάστε ξανά.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Αναγνώστης καρτών</value></data>

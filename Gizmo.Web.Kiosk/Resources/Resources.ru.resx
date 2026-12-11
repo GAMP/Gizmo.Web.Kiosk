@@ -71,7 +71,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Ваш аккаунт заблокирован до {0}.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Ваш аккаунт заблокирован. Обратитесь к персоналу.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Сейчас нельзя встать в очередь – вне разрешённых часов для вашего возраста.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Вы уже вошли на ПК здесь.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Вы уже вошли на ПК.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Ваш аккаунт не может использовать ПК здесь. Обратитесь к персоналу.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>Не удалось считать карту – попробуйте ещё раз.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Считыватель карт</value></data>

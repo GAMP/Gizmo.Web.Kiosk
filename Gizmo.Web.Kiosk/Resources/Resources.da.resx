@@ -71,7 +71,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Din konto er spærret indtil {0}.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Din konto er spærret. Spørg personalet.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Du kan ikke stille dig i kø nu – uden for spilletiden for din alder.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Du er allerede logget ind på en PC her.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Du er allerede logget ind på en PC.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Din konto kan ikke bruge PC'erne her. Spørg personalet.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>Scanningen mislykkedes – prøv igen.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Kortlæser</value></data>

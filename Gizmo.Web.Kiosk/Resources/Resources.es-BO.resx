@@ -71,7 +71,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Su cuenta está suspendida hasta {0}.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Su cuenta está suspendida. Consulte al personal.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>No puede entrar ahora – fuera del horario para su edad.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Ya tiene una sesión iniciada en una PC aquí.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Ya tiene una sesión iniciada en una PC.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Su cuenta no puede usar las PC de aquí. Consulte al personal.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>El escaneo falló – inténtelo de nuevo.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Lector de tarjetas</value></data>

@@ -71,7 +71,7 @@
   <data name="SCAN_BANNED" xml:space="preserve"><value>Tilisi on estetty {0} asti.</value></data>
   <data name="SCAN_BANNED_NO_END" xml:space="preserve"><value>Tilisi on estetty. Kysy henkilökunnalta.</value></data>
   <data name="SCAN_AGE_RESTRICTED" xml:space="preserve"><value>Et voi liittyä jonoon nyt – ikäryhmäsi peliaika ei ole voimassa.</value></data>
-  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Olet jo kirjautuneena koneelle täällä.</value></data>
+  <data name="SCAN_ALREADY_LOGGED_IN" xml:space="preserve"><value>Olet jo kirjautuneena koneelle.</value></data>
   <data name="SCAN_NOT_ALLOWED" xml:space="preserve"><value>Tililläsi ei voi käyttää täkäläisiä koneita. Kysy henkilökunnalta.</value></data>
   <data name="SCAN_FAILED" xml:space="preserve"><value>Lukeminen epäonnistui – yritä uudelleen.</value></data>
   <data name="WIZARD_READER_LABEL" xml:space="preserve"><value>Kortinlukija</value></data>
