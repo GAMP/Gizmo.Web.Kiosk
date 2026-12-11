@@ -23,7 +23,7 @@
         break;
 
     case KioskShellStage.Running when ViewState.Settings is not null:
-        <div class="kiosk-shell @(ViewState.Settings.Modes.Count > 1 ? "kiosk-shell--split" : string.Empty)">
+        <div class="kiosk-shell">
             @foreach (var mode in ViewState.Settings.Modes)
             {
                 <div class="kiosk-shell__module" @key="mode">

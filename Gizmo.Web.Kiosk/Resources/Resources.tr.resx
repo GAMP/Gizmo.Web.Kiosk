@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Kiosk anahtarı kabul edilmedi.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Şube</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Şube bulunamadı.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Ekranlar</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Bir veya iki tane seçin. İki ekran seçim sırasına göre yan yana gösterilir.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Ekran</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Bilgisayar haritası</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Sıra</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Düzen</value></data>

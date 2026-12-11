@@ -21,7 +21,7 @@ namespace Gizmo.Web.Kiosk.Pages
         protected const int MinCellPx = 60;
         protected const int MaxCellPx = 72;
 
-        // Size of the map's own slot, half of the window when two modes share the screen
+        // Size of the map's own slot
         protected int _slotWidth = 1280;
         protected int _slotHeight = 800;
 

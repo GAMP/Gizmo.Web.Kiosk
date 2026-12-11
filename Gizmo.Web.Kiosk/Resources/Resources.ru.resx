@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Ключ киоска не принят.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Филиал</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Филиалы не найдены.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Экраны</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Выберите один или два. Два экрана показываются рядом в порядке выбора.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Экран</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Карта компьютеров</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Очередь</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Слой</value></data>

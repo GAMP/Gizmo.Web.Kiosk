@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Kioskin avainta ei hyväksytty.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Toimipiste</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Toimipisteitä ei löytynyt.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Näkymät</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Valitse yksi tai kaksi. Kaksi näkymää näytetään rinnakkain valintajärjestyksessä.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Näkymä</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Konekartta</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Jono</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Asettelu</value></data>

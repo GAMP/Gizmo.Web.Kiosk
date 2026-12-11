@@ -49,10 +49,10 @@ namespace Gizmo.Web.Kiosk.Configuration
     /// Unknown parameters are ignored.
     /// </remarks>
     /// <param name="BranchId">Branch id.</param>
-    /// <param name="Modes">Modes in screen order, one or two.</param>
-    /// <param name="LayoutId">Host layout id, set when <see cref="KioskMode.Hosts"/> is one of the modes.</param>
+    /// <param name="Modes">Mode shown on the screen, exactly one.</param>
+    /// <param name="LayoutId">Host layout id, set when <see cref="KioskMode.Hosts"/> is the mode.</param>
     /// <param name="Key">Kiosk key.</param>
-    /// <param name="Serial">Serial card reader settings, set when <see cref="KioskMode.Queue"/> is one of the modes and the serial reader is on.</param>
+    /// <param name="Serial">Serial card reader settings, set when <see cref="KioskMode.Queue"/> is the mode and the serial reader is on.</param>
     public sealed record KioskUrlSettings(int BranchId, IReadOnlyList<KioskMode> Modes, int? LayoutId, string Key, KioskSerialSettings? Serial = null)
     {
         /// <summary>
@@ -93,7 +93,7 @@ namespace Gizmo.Web.Kiosk.Configuration
         /// <summary>
         /// Maximum number of modes on one screen.
         /// </summary>
-        public const int MaxModes = 2;
+        public const int MaxModes = 1;
 
         /// <summary>
         /// Gets the url name of a mode.

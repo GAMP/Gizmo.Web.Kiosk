@@ -71,17 +71,15 @@
                         @foreach (var mode in Enum.GetValues<KioskMode>())
                         {
                             var currentMode = mode;
-                            var isSelected = ViewState.Modes.Contains(currentMode);
                             <label class="kiosk-wizard__option">
-                                <input type="checkbox"
-                                       checked="@isSelected"
-                                       disabled="@(!isSelected && ViewState.Modes.Count >= KioskUrlSettings.MaxModes)"
-                                       @onchange="() => Service.ToggleMode(currentMode)" />
+                                <input type="radio"
+                                       name="kiosk-wizard-mode"
+                                       checked="@ViewState.Modes.Contains(currentMode)"
+                                       @onchange="() => Service.SelectMode(currentMode)" />
                                 <span>@GetModeLabel(currentMode)</span>
                             </label>
                         }
                     </div>
-                    <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.WIZARD_MODES_HINT)]</div>
                     @RenderError()
                     <div class="kiosk-wizard__actions">
                         @RenderBackButton()

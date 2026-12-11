@@ -74,7 +74,7 @@ namespace Gizmo.Web.Kiosk.ViewStates
         public int? BranchId { get; set; }
 
         /// <summary>
-        /// Gets or sets selected modes in screen order.
+        /// Gets or sets the selected mode, exactly one once picked.
         /// </summary>
         public IReadOnlyList<KioskMode> Modes { get; set; } = [];
 

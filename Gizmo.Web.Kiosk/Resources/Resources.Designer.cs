@@ -208,10 +208,6 @@ namespace Gizmo.Web.Kiosk.Resources {
             get { return ResourceManager.GetString("WIZARD_MODES_LABEL", resourceCulture); }
         }
 
-        public static string WIZARD_MODES_HINT {
-            get { return ResourceManager.GetString("WIZARD_MODES_HINT", resourceCulture); }
-        }
-
         public static string MODE_HOSTS {
             get { return ResourceManager.GetString("MODE_HOSTS", resourceCulture); }
         }

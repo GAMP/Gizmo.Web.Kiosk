@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Το κλειδί κιόσκι δεν έγινε αποδεκτό.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Υποκατάστημα</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Δεν βρέθηκαν υποκαταστήματα.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Οθόνες</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Επιλέξτε μία ή δύο. Δύο οθόνες εμφανίζονται δίπλα-δίπλα με τη σειρά επιλογής.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Οθόνη</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Χάρτης σταθμών</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Ουρά</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Διάταξη</value></data>

@@ -103,19 +103,9 @@ namespace Gizmo.Web.Kiosk.ViewServices
             RaiseViewStateChanged();
         }
 
-        public void ToggleMode(KioskMode mode)
+        public void SelectMode(KioskMode mode)
         {
-            var modes = ViewState.Modes.ToList();
-
-            if (!modes.Remove(mode))
-            {
-                if (modes.Count >= KioskUrlSettings.MaxModes)
-                    return;
-
-                modes.Add(mode);
-            }
-
-            ViewState.Modes = modes;
+            ViewState.Modes = [mode];
             RaiseViewStateChanged();
         }
 

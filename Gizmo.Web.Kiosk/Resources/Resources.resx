@@ -35,8 +35,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>The kiosk key was not accepted.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Branch</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>No branches found.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Screens</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Pick one or two. Two screens are shown side by side in the order picked.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Screen</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Host map</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Queue</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>

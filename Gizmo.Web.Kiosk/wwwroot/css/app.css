@@ -31,17 +31,6 @@ input, textarea {
     grid-template-rows: minmax(0, 1fr);
 }
 
-.kiosk-shell--split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-@media (orientation: portrait) {
-    .kiosk-shell--split {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    }
-}
-
 .kiosk-shell__module {
     position: relative;
     overflow: hidden;

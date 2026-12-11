@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>Kiosknøglen blev ikke accepteret.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Gren</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Ingen grene fundet.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Skærme</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Vælg en eller to. To skærme vises side om side i den valgte rækkefølge.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Skærm</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Værtskort</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Kø</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>

@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>A chave do quiosque não foi aceita.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Filial</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>Nenhuma filial encontrada.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Telas</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Escolha uma ou duas. Duas telas são exibidas lado a lado na ordem escolhida.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Tela</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Mapa de máquinas</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Fila</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Layout</value></data>

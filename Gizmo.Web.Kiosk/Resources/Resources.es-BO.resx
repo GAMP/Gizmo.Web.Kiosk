@@ -31,8 +31,7 @@
   <data name="WIZARD_KEY_REJECTED" xml:space="preserve"><value>La clave de quiosco no fue aceptada.</value></data>
   <data name="WIZARD_BRANCH_LABEL" xml:space="preserve"><value>Sucursal</value></data>
   <data name="WIZARD_NO_BRANCHES" xml:space="preserve"><value>No se encontraron sucursales.</value></data>
-  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Pantallas</value></data>
-  <data name="WIZARD_MODES_HINT" xml:space="preserve"><value>Elija una o dos. Dos pantallas se muestran una al lado de la otra en el orden elegido.</value></data>
+  <data name="WIZARD_MODES_LABEL" xml:space="preserve"><value>Pantalla</value></data>
   <data name="MODE_HOSTS" xml:space="preserve"><value>Mapa de equipos</value></data>
   <data name="MODE_QUEUE" xml:space="preserve"><value>Cola</value></data>
   <data name="WIZARD_LAYOUT_LABEL" xml:space="preserve"><value>Diseño</value></data>
