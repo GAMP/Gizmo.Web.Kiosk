@@ -3,6 +3,13 @@
 <div class="kiosk-guide">
     <div class="kiosk-wizard__label">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TITLE)]</div>
 
+    <label class="kiosk-wizard__option">
+        <input type="checkbox"
+               checked="@IsSelfSigned"
+               @onchange="OnSelfSignedChange" />
+        <span>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SELF_SIGNED)]</span>
+    </label>
+
     <div class="kiosk-guide__tabs" role="tablist">
         @foreach (var tab in Tabs)
         {
@@ -28,31 +35,41 @@
                     <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_STEP_2)]</li>
                     <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_KIOSK_STEP_3)]</li>
                 </ol>
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TRUST_WINDOWS)])
                 <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SHORTCUT_TITLE)]</div>
                 @RenderCommand(EdgeCommand)
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SELF_SIGNED_WARNING)])
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                @RenderCommand(EdgeStartupCommand)
+                <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EDGE_STARTUP_BOOST)]</div>
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
                 @RenderSerialWarning(GetSerialPolicyNote(nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_EDGE)))
+                @RenderSerialWarning(EdgeGroupPolicyNote)
                 break;
 
             case GuideTab.Chrome:
                 <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_WINDOWS_TITLE)]</div>
                 @RenderCommand(ChromeWindowsCommand)
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SELF_SIGNED_WARNING)])
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                @RenderCommand(ChromeStartupCommand)
                 <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_LINUX_TITLE)]</div>
                 @RenderCommand(ChromeLinuxCommand)
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_CHROMIUM_HINT)]</div>
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
                 @RenderSerialWarning(GetSerialPolicyNote(nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_CHROME)))
+                @RenderSerialWarning(ChromeGroupPolicyNote)
                 break;
 
             case GuideTab.Firefox:
                 <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_WINDOWS_TITLE)]</div>
                 @RenderCommand(FirefoxWindowsCommand)
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_STARTUP_WINDOWS)]</div>
+                @RenderCommand(FirefoxStartupCommand)
                 <div class="kiosk-guide__heading">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_LINUX_TITLE)]</div>
                 @RenderCommand(FirefoxLinuxCommand)
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_EXIT)]</div>
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TRUST_FIREFOX)])
                 @* TODO: serial note - Firefox 151+ desktop (May 2026) has Web Serial, write the note after the kiosk is tried in Firefox *@
                 break;
 
@@ -63,6 +80,7 @@
                     <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_STEP_3)]</li>
                 </ol>
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_IPAD_HINT)]</div>
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TRUST_IPAD)])
                 @RenderSerialWarning(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_KEYBOARD_ONLY)])
                 break;
 
@@ -73,6 +91,7 @@
                     <li>@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_STEP_3)]</li>
                 </ol>
                 <div class="kiosk-wizard__hint">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_ANDROID_HINT)]</div>
+                @RenderSelfSignedNote(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_TRUST_ANDROID)])
                 @RenderSerialWarning(L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_KEYBOARD_ONLY)])
                 break;
         }
@@ -95,6 +114,14 @@
         @if (CopiedCommand == command && IsCopied == false)
         {
             <div class="kiosk-wizard__error">@L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_COPY_FAILED)]</div>
+        }
+    };
+
+    private RenderFragment RenderSelfSignedNote(string text) => __builder =>
+    {
+        @if (IsSelfSigned)
+        {
+            <div class="kiosk-guide__warning">@text</div>
         }
     };
 

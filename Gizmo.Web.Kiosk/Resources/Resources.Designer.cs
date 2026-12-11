@@ -515,5 +515,37 @@ namespace Gizmo.Web.Kiosk.Resources {
         public static string GUIDE_SERIAL_KEYBOARD_ONLY {
             get { return ResourceManager.GetString("GUIDE_SERIAL_KEYBOARD_ONLY", resourceCulture); }
         }
+
+        public static string GUIDE_SELF_SIGNED {
+            get { return ResourceManager.GetString("GUIDE_SELF_SIGNED", resourceCulture); }
+        }
+
+        public static string GUIDE_SELF_SIGNED_WARNING {
+            get { return ResourceManager.GetString("GUIDE_SELF_SIGNED_WARNING", resourceCulture); }
+        }
+
+        public static string GUIDE_TRUST_WINDOWS {
+            get { return ResourceManager.GetString("GUIDE_TRUST_WINDOWS", resourceCulture); }
+        }
+
+        public static string GUIDE_TRUST_FIREFOX {
+            get { return ResourceManager.GetString("GUIDE_TRUST_FIREFOX", resourceCulture); }
+        }
+
+        public static string GUIDE_TRUST_IPAD {
+            get { return ResourceManager.GetString("GUIDE_TRUST_IPAD", resourceCulture); }
+        }
+
+        public static string GUIDE_TRUST_ANDROID {
+            get { return ResourceManager.GetString("GUIDE_TRUST_ANDROID", resourceCulture); }
+        }
+
+        public static string GUIDE_SERIAL_GPO {
+            get { return ResourceManager.GetString("GUIDE_SERIAL_GPO", resourceCulture); }
+        }
+
+        public static string GUIDE_EDGE_STARTUP_BOOST {
+            get { return ResourceManager.GetString("GUIDE_EDGE_STARTUP_BOOST", resourceCulture); }
+        }
     }
 }

@@ -96,7 +96,7 @@
   <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Kısayol (herhangi bir Windows bilgisayar)</value></data>
   <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
   <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
-  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Windows ile başlaması için bu komutla bir kısayolu Başlangıç klasörüne koyun (Win+R, ardından shell:startup).</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Windows ile başlaması için bunu kiosk hesabıyla oturum açmışken PowerShell'de çalıştırın. Bu hesabın Başlangıç klasörüne bir kısayol koyar.</value></data>
   <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Bazı sistemlerde tarayıcının adı chromium-browser'dır. Raspberry Pi OS'ta masaüstüyle başlaması için komutu ~/.config/labwc/autostart dosyasına ekleyin.</value></data>
   <data name="GUIDE_EXIT" xml:space="preserve"><value>Kiosk modundan çıkmak için Alt+F4 tuşlarına basın.</value></data>
   <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Ayarlar'da Erişilebilirlik › Rehberli Erişim'i açın, etkinleştirin ve bir parola belirleyin.</value></data>
@@ -110,4 +110,12 @@
   <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Seri kart okuyucu: Edge kiosk modu izinleri her başlangıçta unutur, bu yüzden BT'nin okuyucuya {0} için Edge ilkesi {1} (USB okuyucu, Okuyucuyu algıla'nın gösterdiği satıcı ve ürün kimliğiyle) veya {2} (USB kimliği olmayan okuyucu) ile izin vermesi gerekir.</value></data>
   <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Seri kart okuyucu: bu kurulum sayfasını kiosk bilgisayarında Chrome'da açın ve Okuyucuyu algıla'yı bir kez kullanın. Okuyucu yeniden başlatmadan sonra kaybolursa BT buna {0} için Chrome ilkesi {1} veya {2} ile izin verebilir.</value></data>
   <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Seri kart okuyucular bir bilgisayarda Chrome veya Edge gerektirir. Burada klavye gibi yazan bir kart okuyucu kullanın.</value></data>
+  <data name="GUIDE_SELF_SIGNED" xml:space="preserve"><value>Sunucu kendinden imzalı bir sertifika kullanıyor</value></data>
+  <data name="GUIDE_SELF_SIGNED_WARNING" xml:space="preserve"><value>Eklenen --ignore-certificate-errors bayrağı tarayıcının her sertifikayı kabul etmesini sağlar. Bunu yalnızca denetiminizdeki bir ağda kullanın veya bunun yerine sunucu sertifikasına bu cihazda güvenin.</value></data>
+  <data name="GUIDE_TRUST_WINDOWS" xml:space="preserve"><value>Kendinden imzalı sertifika: bu yöntem için sertifikayı certlm.msc ile Güvenilen Kök Sertifika Yetkilileri'ne aktarın (yerel bilgisayar, yönetici gerekir).</value></data>
+  <data name="GUIDE_TRUST_FIREFOX" xml:space="preserve"><value>Kendinden imzalı sertifika: Firefox'ta böyle bir bayrak yok. Windows'ta Firefox 120 ve sonrası, sertifika certlm.msc ile Güvenilen Kök Sertifika Yetkilileri'ne aktarıldıktan sonra ona zaten güvenir. Linux'ta sertifikaya Firefox'un Certificates ilkesiyle güvenin: Install.</value></data>
+  <data name="GUIDE_TRUST_IPAD" xml:space="preserve"><value>Kendinden imzalı sertifika: iPad'e yükleyin, ardından Ayarlar › Genel › Hakkında › Sertifika Güven Ayarları'nda onun için tam güveni açın.</value></data>
+  <data name="GUIDE_TRUST_ANDROID" xml:space="preserve"><value>Kendinden imzalı sertifika: Ayarlar'da Şifreleme ve kimlik bilgileri › Sertifika yükle › CA sertifikası altından yükleyin (yeri cihaza göre değişir).</value></data>
+  <data name="GUIDE_SERIAL_GPO" xml:space="preserve"><value>Kayıt defteri yerine Grup İlkesi: {0} ilke şablonları yüklüyken gpedit.msc'yi açın (Windows Pro, Enterprise veya Education) › Bilgisayar Yapılandırması › Yönetim Şablonları › {1} › İçerik ayarları ve {2} adresi için tüm seri bağlantı noktalarına veya USB seri cihazlarına izin veren ilkeyi etkinleştirin (USB ilkesi, Okuyucuyu algıla'nın gösterdiği satıcı ve ürün kimliğini de gerektirir).</value></data>
+  <data name="GUIDE_EDGE_STARTUP_BOOST" xml:space="preserve"><value>Başlangıç hızlandırması Edge'i arka planda çalışır durumda tutar ve çalışan bir Edge yukarıdaki komutların seçeneklerini yok sayar. edge://settings/system adresinden veya StartupBoostEnabled ilkesini Devre Dışı olarak ayarlayarak kapatın.</value></data>
 </root>

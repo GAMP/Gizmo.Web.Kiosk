@@ -57,9 +57,24 @@ namespace Gizmo.Web.Kiosk.Pages
         private const string FirefoxPath = @"C:\Program Files\Mozilla Firefox\firefox.exe";
 
         /// <summary>
+        /// Name of the shortcut the startup command puts in the Startup folder.
+        /// </summary>
+        private const string StartupShortcutName = "Gizmo kiosk.lnk";
+
+        /// <summary>
+        /// Chromium flag that accepts the server's self-signed certificate, it accepts any other certificate too.
+        /// </summary>
+        private const string IgnoreCertificateErrorsFlag = " --ignore-certificate-errors";
+
+        /// <summary>
         /// Gets the shown tab.
         /// </summary>
         protected GuideTab SelectedTab { get; private set; } = GuideTab.Edge;
+
+        /// <summary>
+        /// Gets a value indicating that the server uses a self-signed certificate, off by default.
+        /// </summary>
+        protected bool IsSelfSigned { get; private set; }
 
         /// <summary>
         /// Gets the command of the last copy, null before a copy.
@@ -71,15 +86,29 @@ namespace Gizmo.Web.Kiosk.Pages
         /// </summary>
         protected bool? IsCopied { get; private set; }
 
-        protected string EdgeCommand => $"\"{EdgePath}\" --kiosk \"{Url}\" --edge-kiosk-type=fullscreen --no-first-run";
+        private string CertificateFlag => IsSelfSigned ? IgnoreCertificateErrorsFlag : string.Empty;
 
-        protected string ChromeWindowsCommand => $"\"{ChromePath}\" --kiosk \"{Url}\"";
+        private string EdgeArguments => $"--kiosk \"{Url}\" --edge-kiosk-type=fullscreen --no-first-run{CertificateFlag}";
 
-        protected string ChromeLinuxCommand => $"chromium --kiosk \"{Url}\"";
+        private string ChromeArguments => $"--kiosk \"{Url}\"{CertificateFlag}";
 
-        protected string FirefoxWindowsCommand => $"\"{FirefoxPath}\" --kiosk \"{Url}\"";
+        private string FirefoxArguments => $"--kiosk \"{Url}\"";
 
-        protected string FirefoxLinuxCommand => $"firefox --kiosk \"{Url}\"";
+        protected string EdgeCommand => $"\"{EdgePath}\" {EdgeArguments}";
+
+        protected string EdgeStartupCommand => GetStartupCommand(EdgePath, EdgeArguments);
+
+        protected string ChromeWindowsCommand => $"\"{ChromePath}\" {ChromeArguments}";
+
+        protected string ChromeStartupCommand => GetStartupCommand(ChromePath, ChromeArguments);
+
+        protected string ChromeLinuxCommand => $"chromium {ChromeArguments}";
+
+        protected string FirefoxWindowsCommand => $"\"{FirefoxPath}\" {FirefoxArguments}";
+
+        protected string FirefoxStartupCommand => GetStartupCommand(FirefoxPath, FirefoxArguments);
+
+        protected string FirefoxLinuxCommand => $"firefox {FirefoxArguments}";
 
         /// <summary>
         /// Gets the tab name, product names are the same in every language.
@@ -101,12 +130,52 @@ namespace Gizmo.Web.Kiosk.Pages
         protected string GetSerialPolicyNote(string key) =>
             L[key, Origin, KioskWizardBase.SerialUsbDevicesPolicy, KioskWizardBase.SerialAllPortsPolicy];
 
+        /// <summary>
+        /// Gets the serial note that shows where Group Policy keeps the Edge serial port policies.
+        /// </summary>
+        protected string EdgeGroupPolicyNote => GetSerialGroupPolicyNote("Microsoft Edge", "Microsoft Edge");
+
+        /// <summary>
+        /// Gets the serial note that shows where Group Policy keeps the Chrome serial port policies.
+        /// </summary>
+        protected string ChromeGroupPolicyNote => GetSerialGroupPolicyNote("Google Chrome", "Google › Google Chrome");
+
+        /// <summary>
+        /// Gets the Group Policy serial note, {2} is the kiosk address.
+        /// </summary>
+        /// <param name="templates">Product name of the policy templates, {0}.</param>
+        /// <param name="folder">Folder of the product under Administrative Templates, {1}.</param>
+        private string GetSerialGroupPolicyNote(string templates, string folder) =>
+            L[nameof(Gizmo.Web.Kiosk.Resources.Resources.GUIDE_SERIAL_GPO), templates, folder, Origin];
+
         protected void SelectTab(GuideTab tab)
         {
             SelectedTab = tab;
             CopiedCommand = null;
             IsCopied = null;
         }
+
+        protected void OnSelfSignedChange(ChangeEventArgs args)
+        {
+            IsSelfSigned = args.Value is true;
+            CopiedCommand = null;
+            IsCopied = null;
+        }
+
+        /// <summary>
+        /// Gets a PowerShell command that puts a shortcut in the Startup folder of the signed-in account.
+        /// </summary>
+        /// <remarks>
+        /// The shortcut dialog limits the target to about 260 characters, the script sets the arguments directly.
+        /// </remarks>
+        private static string GetStartupCommand(string path, string arguments) =>
+            $"$s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Startup') + '\\{StartupShortcutName}'); " +
+            $"$s.TargetPath = '{EscapePowerShell(path)}'; $s.Arguments = '{EscapePowerShell(arguments)}'; $s.Save()";
+
+        /// <summary>
+        /// Escapes a value for a single-quoted PowerShell string.
+        /// </summary>
+        private static string EscapePowerShell(string value) => value.Replace("'", "''");
 
         protected async Task CopyAsync(string command)
         {

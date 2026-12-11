@@ -96,7 +96,7 @@
   <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Genvej (enhver Windows-pc)</value></data>
   <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
   <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
-  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Hvis det skal starte med Windows, skal du lægge en genvej med denne kommando i mappen Start (Win+R og derefter shell:startup).</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>Hvis det skal starte med Windows, skal du køre dette i PowerShell, mens du er logget på som kioskkontoen. Det lægger en genvej i kontoens Start-mappe.</value></data>
   <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>På nogle systemer hedder browseren chromium-browser. På Raspberry Pi OS skal du tilføje kommandoen til ~/.config/labwc/autostart, så den starter med skrivebordet.</value></data>
   <data name="GUIDE_EXIT" xml:space="preserve"><value>Tryk på Alt+F4 for at forlade kioskmodus.</value></data>
   <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>Åbn Indstillinger › Tilgængelighed › Guidet adgang, slå det til, og angiv en adgangskode.</value></data>
@@ -110,4 +110,12 @@
   <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Seriel kortlæser: Edges kioskmodus glemmer tilladelser ved hver start, så IT skal tillade læseren for {0} med Edge-politikken {1} (USB-læser, med det leverandør- og produkt-id, som Find læser viser) eller {2} (læser uden USB-id'er).</value></data>
   <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Seriel kortlæser: Åbn denne opsætningsside i Chrome på kiosk-pc'en, og brug Find læser én gang. Hvis læseren forsvinder efter en genstart, kan IT tillade den for {0} med Chrome-politikken {1} eller {2}.</value></data>
   <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Serielle kortlæsere kræver Chrome eller Edge på en computer. Brug her en kortlæser, der skriver som et tastatur.</value></data>
+  <data name="GUIDE_SELF_SIGNED" xml:space="preserve"><value>Serveren bruger et selvsigneret certifikat</value></data>
+  <data name="GUIDE_SELF_SIGNED_WARNING" xml:space="preserve"><value>Det tilføjede flag --ignore-certificate-errors får browseren til at acceptere ethvert certifikat. Brug det kun på et netværk, du har kontrol over, eller stol i stedet på servercertifikatet på denne enhed.</value></data>
+  <data name="GUIDE_TRUST_WINDOWS" xml:space="preserve"><value>Selvsigneret certifikat: til denne metode skal du importere certifikatet i Rodnøglecentre, der er tillid til, med certlm.msc (lokal computer, kræver en administrator).</value></data>
+  <data name="GUIDE_TRUST_FIREFOX" xml:space="preserve"><value>Selvsigneret certifikat: Firefox har ikke et sådant flag. På Windows stoler Firefox 120 og nyere allerede på certifikatet, når det er importeret i Rodnøglecentre, der er tillid til, med certlm.msc. På Linux skal du stole på det med Firefox-politikken Certificates: Install.</value></data>
+  <data name="GUIDE_TRUST_IPAD" xml:space="preserve"><value>Selvsigneret certifikat: installer det på iPad'en, og slå derefter fuld tillid til for det i Indstillinger › Generelt › Om › Indstillinger for certifikattillid.</value></data>
+  <data name="GUIDE_TRUST_ANDROID" xml:space="preserve"><value>Selvsigneret certifikat: installer det i Indstillinger under Kryptering og loginoplysninger › Installer et certifikat › CA-certifikat (placeringen varierer efter enhed).</value></data>
+  <data name="GUIDE_SERIAL_GPO" xml:space="preserve"><value>Gruppepolitik i stedet for registreringsdatabasen: med {0}-politikskabelonerne installeret skal du åbne gpedit.msc (Windows Pro, Enterprise eller Education) › Computerkonfiguration › Administrative skabeloner › {1} › Indholdsindstillinger og aktivere politikken for alle serielle porte eller for serielle USB-enheder med adressen {2} (USB-politikken kræver også det leverandør- og produkt-id, som Find læser viser).</value></data>
+  <data name="GUIDE_EDGE_STARTUP_BOOST" xml:space="preserve"><value>Startboost holder Edge kørende i baggrunden, og en kørende Edge ignorerer indstillingerne i kommandoerne ovenfor. Slå det fra på edge://settings/system eller med politikken StartupBoostEnabled sat til Deaktiveret.</value></data>
 </root>

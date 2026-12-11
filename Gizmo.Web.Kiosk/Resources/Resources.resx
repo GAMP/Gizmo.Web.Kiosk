@@ -100,7 +100,7 @@
   <data name="GUIDE_SHORTCUT_TITLE" xml:space="preserve"><value>Shortcut (any Windows PC)</value></data>
   <data name="GUIDE_WINDOWS_TITLE" xml:space="preserve"><value>Windows</value></data>
   <data name="GUIDE_LINUX_TITLE" xml:space="preserve"><value>Linux</value></data>
-  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>To start it with Windows, put a shortcut with this command in the Startup folder (Win+R, then shell:startup).</value></data>
+  <data name="GUIDE_STARTUP_WINDOWS" xml:space="preserve"><value>To start it with Windows, run this in PowerShell signed in as the kiosk account. It puts a shortcut in that account's Startup folder.</value></data>
   <data name="GUIDE_CHROMIUM_HINT" xml:space="preserve"><value>Some systems name the browser chromium-browser. On Raspberry Pi OS, add the command to ~/.config/labwc/autostart to start it with the desktop.</value></data>
   <data name="GUIDE_EXIT" xml:space="preserve"><value>To leave kiosk mode, press Alt+F4.</value></data>
   <data name="GUIDE_IPAD_STEP_1" xml:space="preserve"><value>In Settings open Accessibility › Guided Access, turn it on and set a passcode.</value></data>
@@ -114,4 +114,12 @@
   <data name="GUIDE_SERIAL_EDGE" xml:space="preserve"><value>Serial card reader: Edge kiosk mode forgets permissions at every start, so IT has to allow the reader for {0} with the Edge policy {1} (USB reader, by the vendor and product ID that Detect reader shows) or {2} (reader without USB IDs).</value></data>
   <data name="GUIDE_SERIAL_CHROME" xml:space="preserve"><value>Serial card reader: open this setup page in Chrome on the kiosk PC and use Detect reader once. If the reader is lost after a restart, IT can allow it for {0} with the Chrome policy {1} or {2}.</value></data>
   <data name="GUIDE_SERIAL_KEYBOARD_ONLY" xml:space="preserve"><value>Serial card readers need Chrome or Edge on a computer. Here use a card reader that types like a keyboard.</value></data>
+  <data name="GUIDE_SELF_SIGNED" xml:space="preserve"><value>The server uses a self-signed certificate</value></data>
+  <data name="GUIDE_SELF_SIGNED_WARNING" xml:space="preserve"><value>The added --ignore-certificate-errors flag makes the browser accept any certificate. Use it only on a network you control, or trust the server certificate on this device instead.</value></data>
+  <data name="GUIDE_TRUST_WINDOWS" xml:space="preserve"><value>Self-signed certificate: for this route, import the certificate into Trusted Root Certification Authorities with certlm.msc (Local Computer, needs an administrator).</value></data>
+  <data name="GUIDE_TRUST_FIREFOX" xml:space="preserve"><value>Self-signed certificate: Firefox has no such flag. On Windows, Firefox 120 and later already trust the certificate once it is imported into Trusted Root Certification Authorities with certlm.msc. On Linux, trust it with the Firefox policy Certificates: Install.</value></data>
+  <data name="GUIDE_TRUST_IPAD" xml:space="preserve"><value>Self-signed certificate: install it on the iPad, then turn on full trust for it in Settings › General › About › Certificate Trust Settings.</value></data>
+  <data name="GUIDE_TRUST_ANDROID" xml:space="preserve"><value>Self-signed certificate: install it in Settings under Encryption &amp; credentials › Install a certificate › CA certificate (the place varies by device).</value></data>
+  <data name="GUIDE_SERIAL_GPO" xml:space="preserve"><value>Group Policy instead of the registry: with the {0} policy templates installed, open gpedit.msc (Windows Pro, Enterprise or Education) › Computer Configuration › Administrative Templates › {1} › Content settings, and enable the policy for all serial ports or for USB serial devices with the address {2} (the USB one also needs the vendor and product IDs that Detect reader shows).</value></data>
+  <data name="GUIDE_EDGE_STARTUP_BOOST" xml:space="preserve"><value>Startup boost keeps Edge running in the background, and a running Edge ignores the options in the commands above. Turn it off at edge://settings/system or with the policy StartupBoostEnabled set to Disabled.</value></data>
 </root>
