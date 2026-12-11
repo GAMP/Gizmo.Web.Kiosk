@@ -327,7 +327,7 @@ namespace Gizmo.Web.Kiosk.ViewServices
                     var model = new KioskWaitingLineScanModel()
                     {
                         BranchId = context.Settings.BranchId,
-                        CardNumber = cardNumber,
+                        Code = cardNumber,
                     };
 
                     var result = await _waitingLinesClient.ScanAsync(model, cancellationToken);
